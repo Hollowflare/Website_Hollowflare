@@ -15,7 +15,8 @@ index.html        Home page: hero, portfolio, beliefs, about, contact
 privacy.html      Privacy policy for Two Faced: Imposter Games
 css/base.css      Base defaults, tab behaviour, rotating hero line animation
 css/site.css      Site styles: colours, typography, layout, responsive rules
-js/main.js        Game tabs (click and arrow-key switching)
+css/effects.css   Starfield background, animated eclipse hero, scroll reveal, card hover glow
+js/main.js        Game tabs, scroll reveal, card cursor glow
 images/           Logo, mark, game artwork, favicon, share image
 ```
 

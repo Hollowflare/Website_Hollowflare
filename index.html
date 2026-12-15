@@ -24,6 +24,7 @@
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/effects.css">
 </head>
 <body>
 <div class="hf-page">
@@ -44,9 +45,37 @@
 
   <section id="top" class="hf-hero">
     <div class="hf-container hf-hero-inner">
-      <div class="hf-hero-logo"><img src="images/logo-stacked.svg" alt="Hollowflare" class="hf-fill-img"></div>
-      <p class="hf-eyebrow">Independent lab for apps and games</p>
-      <h1 class="hf-hero-title">The sun is hidden behind a dark circle until a single point of light breaks free at the edge, at which point nothing can stop it.</h1>
+      <div class="hf-eclipse" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="hf-eclipse-svg">
+          <defs>
+            <radialGradient id="hfeHalo" cx="50%" cy="50%" r="50%"><stop offset="0.5" stop-color="#FF8A2A" stop-opacity="0.32"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
+            <radialGradient id="hfeCorona" cx="50%" cy="50%" r="50%"><stop offset="0.6" stop-color="#FFE7B0" stop-opacity="0.35"/><stop offset="1" stop-color="#FFC857" stop-opacity="0"/></radialGradient>
+            <linearGradient id="hfeRim" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.35" stop-color="#FFC857"/><stop offset="0.8" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient>
+            <radialGradient id="hfeCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6D6" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FFC857" stop-opacity="0.55"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="hfeStreak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC857" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></linearGradient>
+            <linearGradient id="hfeSpike" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC857" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></linearGradient>
+            <radialGradient id="hfeBurst" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.18" stop-color="#FFF3C4" stop-opacity="0.9"/><stop offset="0.5" stop-color="#FFC857" stop-opacity="0.35"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle class="hf-e-halo" cx="200" cy="200" r="198" fill="url(#hfeHalo)"/>
+          <circle class="hf-e-corona" cx="200" cy="200" r="150" fill="url(#hfeCorona)"/>
+          <circle class="hf-e-rim" cx="200" cy="200" r="118" fill="url(#hfeRim)"/>
+          <circle class="hf-e-moon" cx="194" cy="206" r="108" fill="#060A1C"/>
+          <g class="hf-e-flare">
+            <circle cx="283" cy="117" r="64" fill="url(#hfeCore)"/>
+            <ellipse class="hf-e-streak" cx="283" cy="117" rx="150" ry="3.2" fill="url(#hfeStreak)"/>
+            <ellipse class="hf-e-spike" cx="283" cy="117" rx="3" ry="52" fill="url(#hfeSpike)"/>
+            <g class="hf-e-sparkle">
+              <ellipse cx="283" cy="117" rx="46" ry="1.6" fill="url(#hfeStreak)" transform="rotate(45 283 117)"/>
+              <ellipse cx="283" cy="117" rx="46" ry="1.6" fill="url(#hfeStreak)" transform="rotate(-45 283 117)"/>
+            </g>
+            <circle class="hf-e-point" cx="283" cy="117" r="8" fill="#FFFBEA"/>
+          </g>
+          <circle class="hf-e-burst" cx="283" cy="117" r="120" fill="url(#hfeBurst)"/>
+        </svg>
+      </div>
+      <h1 class="hf-hero-wordmark"><img src="images/wordmark.svg" alt="Hollowflare" class="hf-fill-img"></h1>
+      <p class="hf-eyebrow hf-hero-eyebrow">Independent lab for apps and games</p>
+      <p class="hf-hero-title">The sun is hidden behind a dark circle until a single point of light breaks free at the edge, at which point nothing can stop it.</p>
       <p class="hf-rot">
         <span class="hf-rot-item hf-rot-first">Less thinking, more making</span>
         <span class="hf-rot-item" aria-hidden="true">From idea to shipped</span>
