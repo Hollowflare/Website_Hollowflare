@@ -7,13 +7,11 @@
 
 /* ---------- Atmosphere: starfield, grain, vignette ---------- */
 
-/* The page itself goes transparent so the fixed layers behind it show through. */
+/* The page sits above the fixed starfield layers on body. */
 .hf-page {
   position: relative;
   z-index: 1;
-  background-color: transparent;
   /* clip instead of hidden: still stops sideways scroll, but lets the nav stay sticky */
-  overflow: visible;
   overflow-x: clip;
 }
 

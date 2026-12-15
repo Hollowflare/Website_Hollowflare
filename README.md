@@ -31,7 +31,3 @@ The stylesheets load in the order base, site, effects, and later files override 
 - All motion respects `prefers-reduced-motion`, and the page works without JavaScript.
 - `js/main.js` is a plain script rather than an ES module, so the site still opens straight from disk.
 - `.editorconfig` sets the formatting: UTF-8, LF, 2-space indent.
-
-## Origin
-
-Rebuilt from the Webflow version at hollowflare.webflow.io.

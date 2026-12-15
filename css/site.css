@@ -115,9 +115,7 @@
 .hf-nav-inner {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  grid-template-rows: auto;
   column-gap: 24px;
-  justify-content: space-between;
   align-items: center;
   max-width: 1160px;
   margin-left: auto;
@@ -136,7 +134,6 @@
 .hf-brand-mark {
   width: 40px;
   height: 40px;
-  margin-right: 0;
 }
 
 .hf-nav-links {
@@ -232,7 +229,6 @@
 .hf-rot {
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: auto;
   place-items: center;
   width: 100%;
   max-width: 620px;
@@ -250,7 +246,6 @@
 .hf-rot-item {
   grid-area: 1 / 1 / 2 / 2;
   opacity: 0;
-  text-align: center;
 }
 
 .hf-rot-item.hf-rot-first {
@@ -262,15 +257,12 @@
 .hf-work-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto;
   gap: 24px;
-  align-items: stretch;
 }
 
 .hf-game-card {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   padding: var(--space-48);
   border: 1px solid #ffc8572e;
   border-radius: var(--radius-card);
@@ -284,7 +276,6 @@
   justify-content: center;
   align-items: center;
   width: 100%;
-  margin-right: 0;
   margin-bottom: var(--space-24);
 }
 
@@ -305,7 +296,6 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -.02em;
-  text-align: left;
 }
 
 .hf-game-tagline {
@@ -318,7 +308,6 @@
 }
 
 .hf-game-text {
-  max-width: none;
   margin-top: 0;
   margin-bottom: var(--space-24);
   color: var(--grey);
@@ -399,6 +388,7 @@
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
+  text-decoration: none;
   transition: all .2s;
 }
 
@@ -433,7 +423,6 @@
 .hf-grid-3 {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: auto;
   gap: 24px;
 }
 
