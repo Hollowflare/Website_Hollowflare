@@ -43,13 +43,13 @@
     if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
 
     const selector = [
-      '.hf-section .hf-eyebrow',
-      '.hf-section .hf-h2',
-      '.hf-section .hf-body',
-      '.hf-game-card',
-      '.hf-soon-card',
-      '.hf-principle',
-      '.hf-email',
+      '.section .eyebrow',
+      '.section .h2',
+      '.section .body',
+      '.game-card',
+      '.soon-card',
+      '.principle',
+      '.email',
     ].join(', ');
     const targets = Array.from(document.querySelectorAll(selector));
 
@@ -64,7 +64,7 @@
     targets.forEach((el) => {
       const siblings = Array.from(el.parentElement.children).filter((c) => targets.includes(c));
       el.style.setProperty('--d', `${siblings.indexOf(el) * 110}ms`);
-      el.classList.add('hf-reveal');
+      el.classList.add('reveal');
       observer.observe(el);
     });
   }
@@ -73,7 +73,7 @@
   function initCardGlow() {
     if (!canHover) return;
 
-    document.querySelectorAll('.hf-game-card, .hf-principle, .hf-soon-card').forEach((card) => {
+    document.querySelectorAll('.game-card, .principle, .soon-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - r.left}px`);

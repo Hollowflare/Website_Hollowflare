@@ -8,7 +8,7 @@
 /* ---------- Atmosphere: starfield, grain, vignette ---------- */
 
 /* The page sits above the fixed starfield layers on body. */
-.hf-page {
+.page {
   position: relative;
   z-index: 1;
   /* clip instead of hidden: still stops sideways scroll, but lets the nav stay sticky */
@@ -38,7 +38,7 @@ body::after {
 }
 
 /* Fine film grain over everything, so the dark areas don't look flat and digital. */
-.hf-page::before {
+.page::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -50,7 +50,7 @@ body::after {
 
 /* ---------- Hero: the eclipse ---------- */
 
-.hf-hero {
+.hero {
   position: relative;
   min-height: calc(100vh - 76px);
   min-height: calc(100svh - 76px);
@@ -61,19 +61,19 @@ body::after {
   background-image: radial-gradient(55% 50% at 50% 30%, #ffc8571c 0%, #ff8a2a08 45%, #060a1c00 72%);
 }
 
-.hf-hero-inner {
+.hero-inner {
   width: 100%;
   text-align: center;
 }
 
-.hf-eclipse {
+.eclipse {
   position: relative;
   width: 320px;
   max-width: 70vw;
   margin: 0 auto var(--space-8);
 }
 
-.hf-eclipse-svg {
+.eclipse-svg {
   display: block;
   width: 100%;
   height: auto;
@@ -81,38 +81,38 @@ body::after {
 }
 
 /* Everything in the eclipse scales and turns around points in the 400x400 drawing. */
-.hf-eclipse-svg * {
+.eclipse-svg * {
   transform-box: view-box;
 }
 
-.hf-e-halo,
-.hf-e-corona,
-.hf-e-moon {
+.eclipse-halo,
+.eclipse-corona,
+.eclipse-moon {
   transform-origin: 200px 200px;
 }
 
 /* The flare and everything attached to it grow out of the point of light. */
-.hf-e-flare,
-.hf-e-streak,
-.hf-e-spike,
-.hf-e-sparkle,
-.hf-e-point,
-.hf-e-burst {
+.eclipse-flare,
+.eclipse-streak,
+.eclipse-spike,
+.eclipse-sparkle,
+.eclipse-point,
+.eclipse-burst {
   transform-origin: 283px 117px;
 }
 
-.hf-hero-wordmark {
+.hero-wordmark {
   width: 300px;
   max-width: 72%;
   margin: 0 auto var(--space-24);
 }
 
-.hf-hero-eyebrow {
+.hero-eyebrow {
   margin-bottom: var(--space-32);
 }
 
 /* The poetic line is the story behind the name, so it reads quietly. */
-.hf-hero-title {
+.hero-title {
   max-width: 600px;
   margin: 0 auto var(--space-24);
   font-family: var(--font-body);
@@ -124,12 +124,12 @@ body::after {
 }
 
 /* The burst flash only exists as part of the animation. */
-.hf-e-burst {
+.eclipse-burst {
   opacity: 0;
 }
 
 /* A wash of light across the hero at the moment of the flare. */
-.hf-eclipse::after {
+.eclipse::after {
   content: "";
   position: absolute;
   left: 71%;
@@ -151,142 +151,142 @@ body::after {
    5.4 - 6.9  Once the flare settles, the words rise in.
    5.5 +      It keeps breathing and twinkling. */
 @media (prefers-reduced-motion: no-preference) {
-  .hf-e-moon {
-    animation: hf-moon-drift 1.4s cubic-bezier(.6, 0, .3, 1) 3s both;
+  .eclipse-moon {
+    animation: moon-drift 1.4s cubic-bezier(.6, 0, .3, 1) 3s both;
   }
 
-  .hf-e-corona {
-    animation: hf-corona 4.6s ease-in-out .2s both;
+  .eclipse-corona {
+    animation: corona 4.6s ease-in-out .2s both;
   }
 
-  .hf-e-rim {
-    animation: hf-rim-brighten 1.2s ease-in 3.1s both;
+  .eclipse-rim {
+    animation: rim-brighten 1.2s ease-in 3.1s both;
   }
 
-  .hf-e-halo {
+  .eclipse-halo {
     animation:
-      hf-halo-build 4.2s ease-in-out .2s both,
-      hf-breathe 6s ease-in-out 5.5s infinite;
+      halo-build 4.2s ease-in-out .2s both,
+      breathe 6s ease-in-out 5.5s infinite;
   }
 
-  .hf-e-flare {
-    animation: hf-flare-burst 1.6s var(--ease-out) 3.9s both;
+  .eclipse-flare {
+    animation: flare-burst 1.6s var(--ease-out) 3.9s both;
   }
 
-  .hf-e-burst {
-    animation: hf-burst 1.8s ease-out 3.9s both;
+  .eclipse-burst {
+    animation: burst 1.8s ease-out 3.9s both;
   }
 
-  .hf-eclipse::after {
-    animation: hf-bloom 2.4s ease-out 3.9s both;
+  .eclipse::after {
+    animation: bloom 2.4s ease-out 3.9s both;
   }
 
-  .hf-e-streak {
-    animation: hf-shimmer-x 3.6s ease-in-out 5.5s infinite;
+  .eclipse-streak {
+    animation: shimmer-x 3.6s ease-in-out 5.5s infinite;
   }
 
-  .hf-e-spike {
-    animation: hf-shimmer-y 2.8s ease-in-out 5.7s infinite;
+  .eclipse-spike {
+    animation: shimmer-y 2.8s ease-in-out 5.7s infinite;
   }
 
-  .hf-e-sparkle {
-    animation: hf-sparkle 5s ease-in-out 5.5s infinite;
+  .eclipse-sparkle {
+    animation: sparkle 5s ease-in-out 5.5s infinite;
   }
 
-  .hf-e-point {
-    animation: hf-point-pulse 2.4s ease-in-out 5.5s infinite;
+  .eclipse-point {
+    animation: point-pulse 2.4s ease-in-out 5.5s infinite;
   }
 
-  .hf-hero-wordmark,
-  .hf-hero-eyebrow,
-  .hf-hero-title,
-  .hf-rot {
-    animation: hf-rise 1.1s var(--ease-out) both;
+  .hero-wordmark,
+  .hero-eyebrow,
+  .hero-title,
+  .rot {
+    animation: rise 1.1s var(--ease-out) both;
   }
 
-  .hf-hero-wordmark { animation-delay: 5.4s; }
-  .hf-hero-eyebrow { animation-delay: 5.55s; }
-  .hf-hero-title { animation-delay: 5.7s; }
-  .hf-rot { animation-delay: 5.85s; }
+  .hero-wordmark { animation-delay: 5.4s; }
+  .hero-eyebrow { animation-delay: 5.55s; }
+  .hero-title { animation-delay: 5.7s; }
+  .rot { animation-delay: 5.85s; }
 }
 
-@keyframes hf-moon-drift {
+@keyframes moon-drift {
   from { transform: translate(6px, -6px); }
   to { transform: translate(0, 0); }
 }
 
 /* Fades in, swells while the eclipse holds, then settles once the flare takes over. */
-@keyframes hf-corona {
+@keyframes corona {
   0% { opacity: 0; transform: scale(.96); }
   25% { opacity: .7; transform: scale(1); }
   68% { opacity: 1; transform: scale(1.04); }
   100% { opacity: .55; transform: scale(1); }
 }
 
-@keyframes hf-halo-build {
+@keyframes halo-build {
   0% { opacity: 0; }
   60% { opacity: .45; }
   100% { opacity: 1; }
 }
 
-@keyframes hf-rim-brighten {
+@keyframes rim-brighten {
   from { opacity: .18; }
   to { opacity: 1; }
 }
 
-@keyframes hf-flare-burst {
+@keyframes flare-burst {
   0% { opacity: 0; transform: scale(0) rotate(-20deg); }
   30% { opacity: 1; transform: scale(2) rotate(0deg); }
   60% { transform: scale(.9); }
   100% { opacity: 1; transform: scale(1); }
 }
 
-@keyframes hf-burst {
+@keyframes burst {
   0% { opacity: 0; transform: scale(.2); }
   18% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(2.6); }
 }
 
-@keyframes hf-bloom {
+@keyframes bloom {
   0% { opacity: 0; }
   15% { opacity: 1; }
   100% { opacity: 0; }
 }
 
-@keyframes hf-breathe {
+@keyframes breathe {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.08); opacity: .75; }
 }
 
-@keyframes hf-shimmer-x {
+@keyframes shimmer-x {
   0%, 100% { transform: scaleX(1); opacity: 1; }
   50% { transform: scaleX(.75); opacity: .7; }
 }
 
-@keyframes hf-shimmer-y {
+@keyframes shimmer-y {
   0%, 100% { transform: scaleY(1); }
   50% { transform: scaleY(.7); }
 }
 
-@keyframes hf-sparkle {
+@keyframes sparkle {
   0%, 100% { transform: rotate(0deg) scale(1); opacity: .9; }
   50% { transform: rotate(18deg) scale(.6); opacity: .4; }
 }
 
-@keyframes hf-point-pulse {
+@keyframes point-pulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.35); }
 }
 
-@keyframes hf-rise {
+@keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 /* ---------- Scroll reveal ---------- */
 
-/* main.js adds .hf-reveal only when motion is allowed, so without JS everything simply shows. */
-.hf-reveal {
+/* main.js adds .reveal only when motion is allowed, so without JS everything simply shows. */
+.reveal {
   opacity: 0;
   translate: 0 28px;
   transition:
@@ -294,16 +294,16 @@ body::after {
     translate .9s var(--ease-out) var(--d, 0ms);
 }
 
-.hf-reveal.is-in {
+.reveal.is-in {
   opacity: 1;
   translate: 0 0;
 }
 
 /* ---------- Cards: lift and a glow that follows the cursor ---------- */
 
-.hf-game-card,
-.hf-principle,
-.hf-soon-card {
+.game-card,
+.principle,
+.soon-card {
   position: relative;
   isolation: isolate;
   transition:
@@ -315,9 +315,9 @@ body::after {
 }
 
 /* The glow sits above the card's background but under its content. */
-.hf-game-card::before,
-.hf-principle::before,
-.hf-soon-card::before {
+.game-card::before,
+.principle::before,
+.soon-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -329,72 +329,72 @@ body::after {
   background-image: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), #ffc8571f, #ff8a2a08 45%, #ffc85700 70%);
 }
 
-.hf-soon-card::before {
+.soon-card::before {
   background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), #7cc4ff1f, #7cc4ff00 65%);
 }
 
 @media (hover: hover) {
-  .hf-game-card:hover::before,
-  .hf-principle:hover::before,
-  .hf-soon-card:hover::before {
+  .game-card:hover::before,
+  .principle:hover::before,
+  .soon-card:hover::before {
     opacity: 1;
   }
 
-  .hf-game-card:hover,
-  .hf-principle:hover {
+  .game-card:hover,
+  .principle:hover {
     border-color: #ffc8575c;
     box-shadow: 0 30px 80px #00000073, 0 12px 48px -12px #ff8a2a40;
   }
 
-  .hf-soon-card:hover {
+  .soon-card:hover {
     border-color: #7cc4ff8c;
     box-shadow: 0 30px 80px #00000073, 0 12px 48px -12px #7cc4ff33;
   }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hf-game-card:hover { transform: translateY(-3px); }
-  .hf-principle:hover,
-  .hf-soon-card:hover { transform: translateY(-6px); }
+  .game-card:hover { transform: translateY(-3px); }
+  .principle:hover,
+  .soon-card:hover { transform: translateY(-6px); }
 }
 
 /* ---------- Smaller screens ---------- */
 
 @media screen and (max-width: 767px) {
-  .hf-hero {
+  .hero {
     min-height: 0;
     padding-top: var(--space-48);
     padding-bottom: var(--space-64);
   }
 
-  .hf-eclipse {
+  .eclipse {
     width: 240px;
   }
 
-  .hf-hero-wordmark {
+  .hero-wordmark {
     width: 240px;
   }
 
-  .hf-hero-title {
+  .hero-title {
     font-size: 16px;
   }
 }
 
 @media screen and (max-width: 479px) {
-  .hf-eclipse {
+  .eclipse {
     width: 190px;
   }
 
-  .hf-hero-wordmark {
+  .hero-wordmark {
     width: 200px;
     margin-bottom: var(--space-16);
   }
 
-  .hf-hero-eyebrow {
+  .hero-eyebrow {
     margin-bottom: var(--space-24);
   }
 
-  .hf-hero-title {
+  .hero-title {
     font-size: 15px;
   }
 }

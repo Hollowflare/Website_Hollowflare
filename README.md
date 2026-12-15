@@ -13,6 +13,7 @@ Open `index.html` in a browser.
 ```
 index.html        Home page: hero, portfolio, beliefs, about, contact
 privacy.html      Privacy policy for Two Faced: Imposter Games
+IDEAS.md          Backlog of ideas and improvements for the site
 css/base.css      Element defaults, tab visibility, rotating hero line animation
 css/site.css      Design tokens, layout, components, responsive rules
 css/effects.css   Starfield background, hero layout and eclipse animation, scroll reveal, card hover glow
@@ -26,7 +27,7 @@ The stylesheets load in the order base, site, effects, and later files override 
 
 ## Conventions
 
-- Class names are prefixed `hf-`; state classes are `is-*` (for example `is-active`).
+- State classes are `is-*` (for example `is-active`).
 - Use the design tokens instead of repeating raw colour, font or spacing values.
 - All motion respects `prefers-reduced-motion`, and the page works without JavaScript.
 - `js/main.js` is a plain script rather than an ES module, so the site still opens straight from disk.
