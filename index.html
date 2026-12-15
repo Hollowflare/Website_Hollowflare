@@ -29,7 +29,7 @@
 <body>
 <div class="hf-page">
 
-  <nav class="hf-nav">
+  <nav class="hf-nav" aria-label="Main">
     <div class="hf-nav-inner">
       <a href="#top" class="hf-brand">
         <div class="hf-brand-mark"><img src="images/mark.svg" alt="Hollowflare" class="hf-fill-img"></div>
@@ -43,142 +43,144 @@
     </div>
   </nav>
 
-  <section id="top" class="hf-hero">
-    <div class="hf-container hf-hero-inner">
-      <div class="hf-eclipse" aria-hidden="true">
-        <svg viewBox="0 0 400 400" class="hf-eclipse-svg">
-          <defs>
-            <radialGradient id="hfeHalo" cx="50%" cy="50%" r="50%"><stop offset="0.5" stop-color="#FF8A2A" stop-opacity="0.32"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
-            <radialGradient id="hfeCorona" cx="50%" cy="50%" r="50%"><stop offset="0.6" stop-color="#FFE7B0" stop-opacity="0.35"/><stop offset="1" stop-color="#FFC857" stop-opacity="0"/></radialGradient>
-            <linearGradient id="hfeRim" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.35" stop-color="#FFC857"/><stop offset="0.8" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient>
-            <radialGradient id="hfeCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6D6" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FFC857" stop-opacity="0.55"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
-            <linearGradient id="hfeStreak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC857" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></linearGradient>
-            <linearGradient id="hfeSpike" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC857" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></linearGradient>
-            <radialGradient id="hfeBurst" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.18" stop-color="#FFF3C4" stop-opacity="0.9"/><stop offset="0.5" stop-color="#FFC857" stop-opacity="0.35"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
-          </defs>
-          <circle class="hf-e-halo" cx="200" cy="200" r="198" fill="url(#hfeHalo)"/>
-          <circle class="hf-e-corona" cx="200" cy="200" r="150" fill="url(#hfeCorona)"/>
-          <circle class="hf-e-rim" cx="200" cy="200" r="118" fill="url(#hfeRim)"/>
-          <circle class="hf-e-moon" cx="194" cy="206" r="108" fill="#060A1C"/>
-          <g class="hf-e-flare">
-            <circle cx="283" cy="117" r="64" fill="url(#hfeCore)"/>
-            <ellipse class="hf-e-streak" cx="283" cy="117" rx="150" ry="3.2" fill="url(#hfeStreak)"/>
-            <ellipse class="hf-e-spike" cx="283" cy="117" rx="3" ry="52" fill="url(#hfeSpike)"/>
-            <g class="hf-e-sparkle">
-              <ellipse cx="283" cy="117" rx="46" ry="1.6" fill="url(#hfeStreak)" transform="rotate(45 283 117)"/>
-              <ellipse cx="283" cy="117" rx="46" ry="1.6" fill="url(#hfeStreak)" transform="rotate(-45 283 117)"/>
+  <main>
+    <section id="top" class="hf-hero">
+      <div class="hf-container hf-hero-inner">
+        <div class="hf-eclipse" aria-hidden="true">
+          <svg viewBox="0 0 400 400" class="hf-eclipse-svg">
+            <defs>
+              <radialGradient id="hfeHalo" cx="50%" cy="50%" r="50%"><stop offset="0.5" stop-color="#FF8A2A" stop-opacity="0.32"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hfeCorona" cx="50%" cy="50%" r="50%"><stop offset="0.6" stop-color="#FFE7B0" stop-opacity="0.35"/><stop offset="1" stop-color="#FFC857" stop-opacity="0"/></radialGradient>
+              <linearGradient id="hfeRim" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.35" stop-color="#FFC857"/><stop offset="0.8" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient>
+              <radialGradient id="hfeCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6D6" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FFC857" stop-opacity="0.55"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+              <linearGradient id="hfeStreak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC857" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></linearGradient>
+              <linearGradient id="hfeSpike" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC857" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></linearGradient>
+              <radialGradient id="hfeBurst" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.18" stop-color="#FFF3C4" stop-opacity="0.9"/><stop offset="0.5" stop-color="#FFC857" stop-opacity="0.35"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle class="hf-e-halo" cx="200" cy="200" r="198" fill="url(#hfeHalo)"/>
+            <circle class="hf-e-corona" cx="200" cy="200" r="150" fill="url(#hfeCorona)"/>
+            <circle class="hf-e-rim" cx="200" cy="200" r="118" fill="url(#hfeRim)"/>
+            <circle class="hf-e-moon" cx="194" cy="206" r="108" fill="#060A1C"/>
+            <g class="hf-e-flare">
+              <circle cx="283" cy="117" r="64" fill="url(#hfeCore)"/>
+              <ellipse class="hf-e-streak" cx="283" cy="117" rx="150" ry="3.2" fill="url(#hfeStreak)"/>
+              <ellipse class="hf-e-spike" cx="283" cy="117" rx="3" ry="52" fill="url(#hfeSpike)"/>
+              <g class="hf-e-sparkle">
+                <ellipse cx="283" cy="117" rx="46" ry="1.6" fill="url(#hfeStreak)" transform="rotate(45 283 117)"/>
+                <ellipse cx="283" cy="117" rx="46" ry="1.6" fill="url(#hfeStreak)" transform="rotate(-45 283 117)"/>
+              </g>
+              <circle class="hf-e-point" cx="283" cy="117" r="8" fill="#FFFBEA"/>
             </g>
-            <circle class="hf-e-point" cx="283" cy="117" r="8" fill="#FFFBEA"/>
-          </g>
-          <circle class="hf-e-burst" cx="283" cy="117" r="120" fill="url(#hfeBurst)"/>
-        </svg>
+            <circle class="hf-e-burst" cx="283" cy="117" r="120" fill="url(#hfeBurst)"/>
+          </svg>
+        </div>
+        <h1 class="hf-hero-wordmark"><img src="images/wordmark.svg" alt="Hollowflare" class="hf-fill-img"></h1>
+        <p class="hf-eyebrow hf-hero-eyebrow">Independent lab for apps and games</p>
+        <p class="hf-hero-title">The sun is hidden behind a dark circle until a single point of light breaks free at the edge, at which point nothing can stop it.</p>
+        <p class="hf-rot">
+          <span class="hf-rot-item hf-rot-first">Less thinking, more making</span>
+          <span class="hf-rot-item" aria-hidden="true">From idea to shipped</span>
+          <span class="hf-rot-item" aria-hidden="true">Built, not just imagined</span>
+          <span class="hf-rot-item" aria-hidden="true">Stop planning, start building</span>
+          <span class="hf-rot-item" aria-hidden="true">Ideas are easy, shipping is the point</span>
+        </p>
       </div>
-      <h1 class="hf-hero-wordmark"><img src="images/wordmark.svg" alt="Hollowflare" class="hf-fill-img"></h1>
-      <p class="hf-eyebrow hf-hero-eyebrow">Independent lab for apps and games</p>
-      <p class="hf-hero-title">The sun is hidden behind a dark circle until a single point of light breaks free at the edge, at which point nothing can stop it.</p>
-      <p class="hf-rot">
-        <span class="hf-rot-item hf-rot-first">Less thinking, more making</span>
-        <span class="hf-rot-item" aria-hidden="true">From idea to shipped</span>
-        <span class="hf-rot-item" aria-hidden="true">Built, not just imagined</span>
-        <span class="hf-rot-item" aria-hidden="true">Stop planning, start building</span>
-        <span class="hf-rot-item" aria-hidden="true">Ideas are easy, shipping is the point</span>
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <section id="games" class="hf-section">
-    <div class="hf-container">
-      <p class="hf-eyebrow">Portfolio</p>
-      <div class="hf-work-grid">
+    <section id="games" class="hf-section">
+      <div class="hf-container">
+        <p class="hf-eyebrow">Portfolio</p>
+        <div class="hf-work-grid">
 
-        <div class="hf-game-card">
-          <div class="hf-game-art">
-            <div class="hf-art-slot"><img src="images/two-faced-card.svg" alt="Two Faced: Imposter Games card artwork" class="hf-fill-img"></div>
-          </div>
-          <div class="hf-game-body">
-            <h2 class="hf-game-title">Two Faced: Imposter Games</h2>
-            <p class="hf-game-tagline">Social deduction party games with friends: Imposter, Mafia, Spy and Bomber</p>
-            <p class="hf-game-text">Four party games in one app for friends who love bluffing, lying and catching each other out. Pick a game and start playing in seconds, with no accounts, no sign up and no setup.</p>
+          <div class="hf-game-card">
+            <div class="hf-game-art">
+              <div class="hf-art-slot"><img src="images/two-faced-card.svg" alt="Two Faced: Imposter Games card artwork" class="hf-fill-img"></div>
+            </div>
+            <div class="hf-game-body">
+              <h2 class="hf-game-title">Two Faced: Imposter Games</h2>
+              <p class="hf-game-tagline">Social deduction party games with friends: Imposter, Mafia, Spy and Bomber</p>
+              <p class="hf-game-text">Four party games in one app for friends who love bluffing, lying and catching each other out. Pick a game and start playing in seconds, with no accounts, no sign up and no setup.</p>
 
-            <div class="hf-tabs" data-tabs>
-              <div class="hf-tab-menu" role="tablist" aria-label="Games in Two Faced">
-                <a href="#tf-imposter" class="hf-tab-link is-active" role="tab" aria-selected="true" aria-controls="tf-imposter">Imposter</a>
-                <a href="#tf-mafia" class="hf-tab-link" role="tab" aria-selected="false" aria-controls="tf-mafia" tabindex="-1">Mafia</a>
-                <a href="#tf-spy" class="hf-tab-link" role="tab" aria-selected="false" aria-controls="tf-spy" tabindex="-1">Spy</a>
-                <a href="#tf-bomber" class="hf-tab-link" role="tab" aria-selected="false" aria-controls="tf-bomber" tabindex="-1">Bomber</a>
+              <div class="hf-tabs" data-tabs>
+                <div class="hf-tab-menu" role="tablist" aria-label="Games in Two Faced">
+                  <a href="#tf-imposter" id="tf-imposter-tab" class="hf-tab-link is-active" role="tab" aria-selected="true" aria-controls="tf-imposter">Imposter</a>
+                  <a href="#tf-mafia" id="tf-mafia-tab" class="hf-tab-link" role="tab" aria-selected="false" aria-controls="tf-mafia" tabindex="-1">Mafia</a>
+                  <a href="#tf-spy" id="tf-spy-tab" class="hf-tab-link" role="tab" aria-selected="false" aria-controls="tf-spy" tabindex="-1">Spy</a>
+                  <a href="#tf-bomber" id="tf-bomber-tab" class="hf-tab-link" role="tab" aria-selected="false" aria-controls="tf-bomber" tabindex="-1">Bomber</a>
+                </div>
+                <div class="hf-tab-content">
+                  <div id="tf-imposter" class="hf-tab-pane is-active" role="tabpanel" aria-labelledby="tf-imposter-tab">
+                    <p class="hf-tab-text">Everyone gets the same secret word except the Imposter, who sees nothing. Take turns giving a clue, then vote out whoever seems unsure. If they’re caught, the Imposter still gets one guess at the word to steal the win.</p>
+                  </div>
+                  <div id="tf-mafia" class="hf-tab-pane" role="tabpanel" aria-labelledby="tf-mafia-tab">
+                    <p class="hf-tab-text">Players are secretly split into Mafia and Townsfolk, with a Detective or Doctor hidden among the town. The Mafia strike at night, and everyone debates and votes by day. The town wins by finding every Mafia member before they take over.</p>
+                  </div>
+                  <div id="tf-spy" class="hf-tab-pane" role="tabpanel" aria-labelledby="tf-spy-tab">
+                    <p class="hf-tab-text">Everyone knows the secret location except the Spy. Ask and answer questions to prove you belong, without giving the location away. The Spy wins by staying hidden or guessing where you are.</p>
+                  </div>
+                  <div id="tf-bomber" class="hf-tab-pane" role="tabpanel" aria-labelledby="tf-bomber-tab">
+                    <p class="hf-tab-text">Everyone sees the same word, and a hidden timer starts counting down. Take turns saying something related to it. Whoever’s turn it is when the timer runs out loses.</p>
+                  </div>
+                </div>
               </div>
-              <div class="hf-tab-content">
-                <div id="tf-imposter" class="hf-tab-pane is-active" role="tabpanel">
-                  <p class="hf-tab-text">Everyone gets the same secret word except the Imposter, who sees nothing. Take turns giving a clue, then vote out whoever seems unsure. If they’re caught, the Imposter still gets one guess at the word to steal the win.</p>
-                </div>
-                <div id="tf-mafia" class="hf-tab-pane" role="tabpanel">
-                  <p class="hf-tab-text">Players are secretly split into Mafia and Townsfolk, with a Detective or Doctor hidden among the town. The Mafia strike at night, and everyone debates and votes by day. The town wins by finding every Mafia member before they take over.</p>
-                </div>
-                <div id="tf-spy" class="hf-tab-pane" role="tabpanel">
-                  <p class="hf-tab-text">Everyone knows the secret location except the Spy. Ask and answer questions to prove you belong, without giving the location away. The Spy wins by staying hidden or guessing where you are.</p>
-                </div>
-                <div id="tf-bomber" class="hf-tab-pane" role="tabpanel">
-                  <p class="hf-tab-text">Everyone sees the same word, and a hidden timer starts counting down. Take turns saying something related to it. Whoever’s turn it is when the timer runs out loses.</p>
-                </div>
+
+              <div class="hf-game-links">
+                <a href="privacy.html" class="hf-text-link">Privacy Policy</a>
+                <a href="#contact" class="hf-text-link">Support</a>
               </div>
             </div>
+          </div>
 
-            <div class="hf-game-links">
-              <a href="privacy.html" class="hf-text-link">Privacy Policy</a>
-              <a href="#contact" class="hf-text-link">Support</a>
-            </div>
+          <div class="hf-soon-card">
+            <div class="hf-soon-mark"><img src="images/mark.svg" alt="" class="hf-fill-img"></div>
+            <p class="hf-soon-badge">In the works</p>
+            <p class="hf-soon-text">The next project is underway right now</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="belief" class="hf-section">
+      <div class="hf-container">
+        <p class="hf-eyebrow">Our belief</p>
+        <div class="hf-grid-3">
+          <div class="hf-principle">
+            <p class="hf-num">01</p>
+            <h3 class="hf-principle-title">Learn by building</h3>
+            <p class="hf-principle-text">Try an idea rather than overthink it. Each release teaches you something, and the next one is better for it.</p>
+          </div>
+          <div class="hf-principle">
+            <p class="hf-num">02</p>
+            <h3 class="hf-principle-title">Simple to use</h3>
+            <p class="hf-principle-text">No clutter and no learning curve. If it needs a manual, it isn't finished.</p>
+          </div>
+          <div class="hf-principle">
+            <p class="hf-num">03</p>
+            <h3 class="hf-principle-title">Strive for perfection</h3>
+            <p class="hf-principle-text">Every detail gets a second look, from the first screen to the last tap. Keep refining until it feels right.</p>
           </div>
         </div>
-
-        <div class="hf-soon-card">
-          <div class="hf-soon-mark"><img src="images/mark.svg" alt="" class="hf-fill-img"></div>
-          <p class="hf-soon-badge">In the works</p>
-          <p class="hf-soon-text">The next project is underway right now</p>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="belief" class="hf-section">
-    <div class="hf-container">
-      <p class="hf-eyebrow">Our belief</p>
-      <div class="hf-grid-3">
-        <div class="hf-principle">
-          <p class="hf-num">01</p>
-          <h3 class="hf-principle-title">Learn by building</h3>
-          <p class="hf-principle-text">Try an idea rather than overthink it. Each release teaches you something, and the next one is better for it.</p>
-        </div>
-        <div class="hf-principle">
-          <p class="hf-num">02</p>
-          <h3 class="hf-principle-title">Simple to use</h3>
-          <p class="hf-principle-text">No clutter and no learning curve. If it needs a manual, it isn't finished.</p>
-        </div>
-        <div class="hf-principle">
-          <p class="hf-num">03</p>
-          <h3 class="hf-principle-title">Strive for perfection</h3>
-          <p class="hf-principle-text">Every detail gets a second look, from the first screen to the last tap. Keep refining until it feels right.</p>
-        </div>
+    <section id="about" class="hf-section">
+      <div class="hf-container">
+        <p class="hf-eyebrow">About</p>
+        <h2 class="hf-h2">Behind the flare</h2>
+        <p class="hf-body hf-measure">Hollowflare is my studio for apps and games in Sydney, Australia. Right now it's a place to experiment, I try new ideas, build the best ones properly and put them in people's hands.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="about" class="hf-section">
-    <div class="hf-container">
-      <p class="hf-eyebrow">About</p>
-      <h2 class="hf-h2">Behind the flare</h2>
-      <p class="hf-body hf-measure">Hollowflare is my studio for apps and games in Sydney, Australia. Right now it's a place to experiment, I try new ideas, build the best ones properly and put them in people's hands.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="hf-section hf-contact">
-    <div class="hf-container hf-narrow hf-center">
-      <p class="hf-eyebrow">Contact US</p>
-      <h2 class="hf-h2">Say hello.</h2>
-      <p class="hf-body">Have a question about one of my apps, found a bug or just want to say hello? I read everything and will get back to you.</p>
-      <a href="mailto:rushabh@hollowflare.com" class="hf-email">rushabh@hollowflare.com</a>
-    </div>
-  </section>
+    <section id="contact" class="hf-section hf-contact">
+      <div class="hf-container hf-narrow hf-center">
+        <p class="hf-eyebrow">Contact US</p>
+        <h2 class="hf-h2">Say hello.</h2>
+        <p class="hf-body">Have a question about one of my apps, found a bug or just want to say hello? I read everything and will get back to you.</p>
+        <a href="mailto:rushabh@hollowflare.com" class="hf-email">rushabh@hollowflare.com</a>
+      </div>
+    </section>
+  </main>
 
   <footer class="hf-footer">
     <div class="hf-container hf-footer-inner">

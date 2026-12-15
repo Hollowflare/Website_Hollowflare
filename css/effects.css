@@ -53,6 +53,7 @@ body::after {
 /* ---------- Hero: the eclipse ---------- */
 
 .hf-hero {
+  position: relative;
   min-height: calc(100vh - 76px);
   min-height: calc(100svh - 76px);
   display: flex;
@@ -64,9 +65,11 @@ body::after {
 
 .hf-hero-inner {
   width: 100%;
+  text-align: center;
 }
 
 .hf-eclipse {
+  position: relative;
   width: 320px;
   max-width: 70vw;
   margin: 0 auto var(--space-8);
@@ -90,9 +93,13 @@ body::after {
   transform-origin: 200px 200px;
 }
 
+/* The flare and everything attached to it grow out of the point of light. */
 .hf-e-flare,
 .hf-e-streak,
-.hf-e-spike {
+.hf-e-spike,
+.hf-e-sparkle,
+.hf-e-point,
+.hf-e-burst {
   transform-origin: 283px 117px;
 }
 
@@ -118,26 +125,12 @@ body::after {
   line-height: 1.65;
 }
 
-.hf-rot {
-  margin-bottom: 0;
-}
-
 /* The burst flash only exists as part of the animation. */
 .hf-e-burst {
   opacity: 0;
-  transform-origin: 283px 117px;
-}
-
-.hf-e-sparkle,
-.hf-e-point {
-  transform-origin: 283px 117px;
 }
 
 /* A wash of light across the hero at the moment of the flare. */
-.hf-eclipse {
-  position: relative;
-}
-
 .hf-eclipse::after {
   content: "";
   position: absolute;

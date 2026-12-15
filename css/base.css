@@ -1,4 +1,5 @@
-/* Base layer: the handful of Webflow framework rules the Hollowflare styles relied on. */
+/* Base layer: element defaults, tab visibility and the rotating hero line animation.
+   Loads first; colour tokens come from site.css. */
 
 * {
   box-sizing: border-box;
@@ -17,7 +18,7 @@ body {
   font-size: 14px;
   line-height: 20px;
   color: #333;
-  background-color: #060a1c;
+  background-color: var(--navy);
 }
 
 img {
@@ -78,7 +79,6 @@ table {
   .hf-rot-item {
     animation: hf-rot 17s linear infinite both;
   }
-  .hf-rot-item.hf-rot-first { opacity: 0; }
   .hf-rot-item:nth-child(2) { animation-delay: 3.4s; }
   .hf-rot-item:nth-child(3) { animation-delay: 6.8s; }
   .hf-rot-item:nth-child(4) { animation-delay: 10.2s; }
