@@ -1,0 +1,94 @@
+/* Base layer: the handful of Webflow framework rules the Hollowflare styles relied on. */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333;
+  background-color: #060a1c;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+  display: inline-block;
+  border: 0;
+}
+
+a {
+  background-color: transparent;
+}
+
+strong {
+  font-weight: bold;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+ul {
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding-left: 40px;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Tabs (replaces Webflow's w-tabs component) */
+.hf-tab-link {
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.hf-tab-pane {
+  display: none;
+}
+
+.hf-tab-pane.is-active {
+  display: block;
+  animation: hf-tab-in .3s ease;
+}
+
+@keyframes hf-tab-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Rotating hero line: 5 phrases, 3.4s each, 17s loop.
+   Each fades in over .3s, holds, fades out over .3s (matches the original timeline). */
+@media not all and (prefers-reduced-motion: reduce) {
+  .hf-rot-item {
+    animation: hf-rot 17s linear infinite both;
+  }
+  .hf-rot-item.hf-rot-first { opacity: 0; }
+  .hf-rot-item:nth-child(2) { animation-delay: 3.4s; }
+  .hf-rot-item:nth-child(3) { animation-delay: 6.8s; }
+  .hf-rot-item:nth-child(4) { animation-delay: 10.2s; }
+  .hf-rot-item:nth-child(5) { animation-delay: 13.6s; }
+}
+
+@keyframes hf-rot {
+  0%     { opacity: 0; animation-timing-function: ease-out; }
+  1.76%  { opacity: 1; }
+  18.24% { opacity: 1; animation-timing-function: ease-in; }
+  20%    { opacity: 0; }
+  100%   { opacity: 0; }
+}
