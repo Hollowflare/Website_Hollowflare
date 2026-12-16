@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost in the dark | Hollowflare</title>
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/webclip-256.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/404.css">
+</head>
+<body>
+<div class="page">
+  <main class="nf">
+    <div class="nf-inner">
+      <!-- The eclipse with no flare. "Light it back up" brings the flare back, then heads home. -->
+      <div class="nf-eclipse" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="nfHalo" cx="50%" cy="50%" r="50%"><stop offset="0.5" stop-color="#FF8A2A" stop-opacity="0.32"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="nfRim" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.35" stop-color="#FFC857"/><stop offset="0.8" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient>
+            <radialGradient id="nfCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6D6" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FFC857" stop-opacity="0.55"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="nfStreak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC857" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></linearGradient>
+            <radialGradient id="nfBurst" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.18" stop-color="#FFF3C4" stop-opacity="0.9"/><stop offset="0.5" stop-color="#FFC857" stop-opacity="0.35"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle class="nf-halo" cx="200" cy="200" r="198" fill="url(#nfHalo)"/>
+          <circle class="nf-rim" cx="200" cy="200" r="118" fill="url(#nfRim)"/>
+          <circle class="nf-moon" cx="194" cy="206" r="108" fill="#060A1C"/>
+          <g class="nf-flare">
+            <circle cx="283" cy="117" r="64" fill="url(#nfCore)"/>
+            <ellipse cx="283" cy="117" rx="150" ry="3.2" fill="url(#nfStreak)"/>
+            <ellipse cx="283" cy="117" rx="52" ry="3" fill="url(#nfStreak)" transform="rotate(90 283 117)"/>
+            <circle cx="283" cy="117" r="8" fill="#FFFBEA"/>
+          </g>
+          <circle class="nf-burst" cx="283" cy="117" r="120" fill="url(#nfBurst)"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow">Error 404</p>
+      <h1 class="page-title">Lost in the dark</h1>
+      <p class="page-lead">This page doesn't exist, or it's hiding behind the moon.</p>
+      <a href="index.html" class="nav-cta nf-btn" data-light>Light it back up</a>
+      <p class="nf-links">
+        <a href="twofaced.html">Two Faced</a>
+        <span aria-hidden="true">·</span>
+        <a href="about.html">About us</a>
+        <span aria-hidden="true">·</span>
+        <a href="index.html#contact">Contact</a>
+      </p>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

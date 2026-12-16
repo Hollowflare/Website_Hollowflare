@@ -1,0 +1,166 @@
+/* About page (about.html) only. Loaded last, after components.css. */
+
+/* ---------- Header ---------- */
+
+.ab-hero {
+  /* Extra top room: the floating nav sits over this. */
+  padding-top: 144px;
+  padding-bottom: 96px;
+  background-image: radial-gradient(60% 80% at 50% 0, #ffc8571c 0%, #060a1c00 70%);
+}
+
+/* "It's 9:41pm in Sydney", a small glass pill. */
+.ab-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid #f4efe624;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--text-soft);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ab-clock[hidden] {
+  display: none;
+}
+
+.ab-clock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-clickable);
+  box-shadow: 0 0 10px var(--gold-clickable);
+  animation: ab-pulse 2.4s ease-in-out infinite;
+}
+
+/* Night in Sydney: the dot turns icy blue. */
+.ab-clock.is-night .ab-clock-dot {
+  background: var(--icy-blue-labels);
+  box-shadow: 0 0 10px var(--icy-blue-labels);
+}
+
+@keyframes ab-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+@media screen and (max-width: 767px) {
+  .ab-hero {
+    padding-top: 120px;
+    padding-bottom: var(--space-64);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-clock-dot {
+    animation: none;
+  }
+}
+
+/* ---------- The name ---------- */
+
+.ab-split {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+}
+
+.ab-mark {
+  flex: none;
+  width: 240px;
+  height: 240px;
+  filter: drop-shadow(0 0 40px #ffc85740);
+}
+
+.ab-split-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ab-split-text .body + .body {
+  margin-top: var(--space-16);
+}
+
+.ab-quote {
+  padding-left: var(--space-24);
+  border-left: 2px solid var(--gold-clickable);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+@media screen and (max-width: 991px) {
+  .ab-split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .ab-mark {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .ab-quote {
+    font-size: 17px;
+  }
+}
+
+/* ---------- The studio ---------- */
+
+.ab-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 7;
+  margin-top: var(--space-32);
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(50% 70% at 70% 30%, #ffc8571a, transparent 70%),
+    var(--surface-glass);
+  box-shadow: var(--shadow-card);
+}
+
+.ab-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ab-photo-note {
+  margin: 0;
+  color: var(--grey-muted);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.ab-studio-text {
+  max-width: 680px;
+  margin-top: var(--space-32);
+}
+
+.ab-links {
+  margin-top: var(--space-24);
+}
+
+@media screen and (max-width: 479px) {
+  .ab-photo {
+    aspect-ratio: 4 / 3;
+  }
+}

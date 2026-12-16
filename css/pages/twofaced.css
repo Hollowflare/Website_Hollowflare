@@ -1,0 +1,406 @@
+/* Two Faced game page (twofaced.html) only. Loaded last, after components.css. */
+
+/* ---------- Hero ---------- */
+
+.tf-hero {
+  /* Extra top room: the floating nav sits over this. */
+  padding-top: 144px;
+  padding-bottom: 96px;
+  background-image: radial-gradient(55% 70% at 72% 30%, #ffc8571c 0%, #060a1c00 70%);
+  overflow: hidden;
+}
+
+.tf-hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.tf-hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tf-lead {
+  max-width: 520px;
+}
+
+.tf-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: var(--space-24) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--grey);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tf-points li::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--gold-clickable);
+  box-shadow: 0 0 8px var(--gold-clickable);
+  vertical-align: middle;
+}
+
+.tf-hero-phone,
+.mode-phone {
+  flex: none;
+  perspective: 1200px;
+}
+
+.tf-hero-phone .phone {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) - 10deg)) rotateZ(2deg);
+}
+
+@media screen and (max-width: 991px) {
+  .tf-hero-inner {
+    flex-direction: column;
+    gap: 56px;
+    text-align: center;
+  }
+
+  .tf-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tf-hero .store-row,
+  .tf-points {
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .tf-hero {
+    padding-top: 120px;
+    padding-bottom: var(--space-64);
+  }
+}
+
+/* ---------- Store buttons (placeholders until the store links are live) ---------- */
+
+.store-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.store-row-center {
+  justify-content: center;
+}
+
+.store-btn {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 168px;
+  padding: 10px 20px;
+  border: 1px solid #f4efe633;
+  border-radius: 14px;
+  background-color: var(--surface-glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color .2s, transform .2s;
+}
+
+/* Real store links get the hover; the placeholders stay still. */
+a.store-btn:hover {
+  border-color: var(--gold-clickable);
+  transform: translateY(-2px);
+}
+
+.store-btn[aria-disabled="true"] {
+  cursor: default;
+}
+
+.store-small {
+  color: var(--grey);
+  font-size: 11px;
+}
+
+.store-big {
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 479px) {
+  .store-btn {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+/* ---------- Phone mockup ---------- */
+
+.phone {
+  position: relative;
+  width: 280px;
+  aspect-ratio: 9 / 19.5;
+  padding: 10px;
+  border: 1px solid #f4efe62e;
+  border-radius: 44px;
+  background: linear-gradient(160deg, #1b2348, #0a0f26 60%);
+  box-shadow: 0 40px 80px #00000080, inset 0 0 0 2px #00000066;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .4s var(--ease-glass);
+}
+
+/* The notch. */
+.phone::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  border-radius: 12px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.phone-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 34px;
+  background:
+    radial-gradient(70% 45% at 50% 38%, color-mix(in srgb, var(--accent, var(--gold-clickable)) 28%, transparent), transparent 70%),
+    #070b1f;
+  text-align: center;
+}
+
+/* Real screenshots fill the screen. */
+.screen-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.screen-art {
+  width: 150px;
+  margin-bottom: var(--space-24);
+}
+
+.screen-name {
+  margin: 0 0 8px;
+  color: var(--accent, var(--gold-clickable));
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.screen-note {
+  margin: 0;
+  color: var(--grey-muted);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 991px) {
+  .phone {
+    width: 240px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .phone {
+    width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone {
+    transition: none;
+  }
+}
+
+/* ---------- Game modes ---------- */
+
+.tf-tabs {
+  --accent: var(--gold-clickable);
+  margin-top: var(--space-32);
+  margin-bottom: 0;
+}
+
+.tf-tabs .tab-menu {
+  margin-bottom: var(--space-48);
+}
+
+.tf-tabs .tab-link:hover {
+  border-color: var(--accent);
+}
+
+.tf-tabs .tab-link.is-active {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+}
+
+.mode-text {
+  flex: 1;
+  min-width: 0;
+  padding-left: var(--space-24);
+  border-left: 2px solid var(--accent);
+}
+
+.mode-title {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.mode-line {
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tab-pane.is-active .mode {
+  animation: tf-mode-in .5s var(--ease-glass) both;
+}
+
+@keyframes tf-mode-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media screen and (max-width: 991px) {
+  .mode {
+    flex-direction: column-reverse;
+    gap: 40px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .mode-title {
+    font-size: 24px;
+  }
+
+  .mode-line {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-pane.is-active .mode {
+    animation: none;
+  }
+}
+
+/* ---------- How to play ---------- */
+
+.tf-steps {
+  margin-top: var(--space-32);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  margin-top: var(--space-32);
+}
+
+.faq-item {
+  border-bottom: 1px solid #f4efe61f;
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 22px 40px 22px 0;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a cross when open. */
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  color: var(--gold-clickable);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: transform .25s;
+}
+
+.faq-item[open] summary::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.faq-item summary:hover {
+  color: var(--gold-hover);
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--gold-clickable);
+  outline-offset: 4px;
+}
+
+.faq-item p {
+  margin: 0 0 22px;
+  color: var(--grey);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 479px) {
+  .faq-item summary {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Closing call to action ---------- */
+
+.tf-cta {
+  background-image: radial-gradient(50% 80% at 50% 100%, #ffc85714 0%, #060a1c00 70%);
+}
+
+.tf-cta .h2 {
+  margin-bottom: var(--space-32);
+}

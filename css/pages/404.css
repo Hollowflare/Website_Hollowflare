@@ -1,0 +1,145 @@
+/* 404 page (404.html) only: the eclipse with no flare. Loaded last, after components.css. */
+
+/* ---------- Layout ---------- */
+
+.nf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 48px var(--space-32);
+  text-align: center;
+}
+
+.nf-inner {
+  max-width: 560px;
+}
+
+/* ---------- The eclipse ---------- */
+
+.nf-eclipse {
+  width: 300px;
+  max-width: 70vw;
+  margin: 0 auto var(--space-32);
+}
+
+.nf-eclipse svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.nf-eclipse svg * {
+  transform-box: view-box;
+}
+
+/* In the dark: only a faint ember of a rim and a whisper of halo. */
+.nf-halo {
+  opacity: .12;
+  transform-origin: 200px 200px;
+  animation: nf-breathe 6s ease-in-out infinite;
+}
+
+.nf-rim {
+  opacity: .22;
+  filter: saturate(.6);
+  transition: opacity .9s ease, filter .9s ease;
+}
+
+.nf-flare,
+.nf-burst {
+  opacity: 0;
+  transform-origin: 283px 117px;
+}
+
+.nf-flare {
+  transform: scale(.2);
+}
+
+.nf-burst {
+  transform: scale(.3);
+}
+
+@keyframes nf-breathe {
+  0%, 100% { opacity: .1; transform: scale(1); }
+  50% { opacity: .18; transform: scale(1.03); }
+}
+
+/* Lit: the rim catches, the flare breaks free and the burst washes over. */
+.is-lit .nf-rim {
+  opacity: 1;
+  filter: none;
+}
+
+.is-lit .nf-halo {
+  animation: none;
+  opacity: 1;
+  transition: opacity .9s ease;
+}
+
+.is-lit .nf-flare {
+  animation: nf-flare .8s .15s cubic-bezier(.2, .9, .3, 1.2) forwards;
+}
+
+.is-lit .nf-burst {
+  animation: nf-burst 1.1s .35s ease-out forwards;
+}
+
+@keyframes nf-flare {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes nf-burst {
+  0% { opacity: 0; transform: scale(.3); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-halo {
+    animation: none;
+  }
+}
+
+/* ---------- Leaving the page ---------- */
+
+/* The page fades out just before heading home. */
+.is-lit .nf-inner > :not(.nf-eclipse) {
+  opacity: 0;
+  transition: opacity .5s .9s ease;
+}
+
+/* ---------- Text and links ---------- */
+
+.nf-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  font-size: 15px;
+}
+
+.nf-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.nf-links {
+  margin-top: var(--space-32);
+  margin-bottom: 0;
+  color: var(--grey-muted);
+  font-size: 14px;
+}
+
+.nf-links span {
+  margin: 0 10px;
+}
+
+.nf-links a {
+  color: var(--grey);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nf-links a:hover {
+  color: var(--gold-clickable);
+}

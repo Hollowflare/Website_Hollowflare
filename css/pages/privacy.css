@@ -1,0 +1,152 @@
+/* Privacy policy page (privacy.html) only. Loaded last, after components.css. */
+
+/* ---------- Policy ---------- */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-24);
+  color: var(--gold-clickable);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.back-link:hover {
+  color: var(--cream);
+}
+
+.back-link.back-end {
+  margin-top: var(--space-48);
+  margin-bottom: 0;
+}
+
+.policy-head {
+  /* Extra top room: the floating nav sits over this. */
+  padding-top: 144px;
+  /* With the title's 24px margin this leaves 48px above the first divider, matching .policy-section's top. */
+  padding-bottom: var(--space-24);
+  background-image: radial-gradient(60% 80% at 50% 0, #ffc8571a 0%, #060a1c00 70%);
+}
+
+.policy-section {
+  padding-top: var(--space-48);
+  padding-bottom: var(--space-96);
+}
+
+.policy-body {
+  max-width: 680px;
+  color: var(--text-soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.policy-p {
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+  color: var(--text-soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.policy-h2 {
+  margin-top: var(--space-48);
+  margin-bottom: var(--space-16);
+  padding-top: var(--space-24);
+  border-top: 1px solid #ffffff14;
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  /* Jumping to a heading leaves it clear of the floating nav. */
+  scroll-margin-top: 88px;
+}
+
+.policy-h3 {
+  margin-top: var(--space-32);
+  margin-bottom: var(--space-8);
+  color: var(--icy-blue-labels);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.policy-list {
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+  padding-left: var(--space-24);
+  color: var(--text-soft);
+}
+
+.policy-li {
+  margin-bottom: var(--space-8);
+  color: var(--text-soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.policy-table {
+  width: 100%;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-24);
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.policy-cell {
+  padding: var(--space-16);
+  overflow-wrap: anywhere;
+  border: 1px solid #ffffff1f;
+  color: var(--text-soft);
+  line-height: 1.6;
+  text-align: left;
+  vertical-align: top;
+}
+
+@media screen and (max-width: 767px) {
+  .back-link {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .policy-head {
+    padding-top: 120px;
+  }
+
+  .policy-section {
+    padding-bottom: var(--space-64);
+  }
+
+  .policy-h2 {
+    font-size: 20px;
+  }
+
+  .policy-h3 {
+    font-size: 18px;
+  }
+
+  .policy-cell {
+    padding: 8px;
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .policy-body,
+  .policy-p,
+  .policy-li {
+    font-size: 16px;
+  }
+
+  .policy-h2 {
+    font-size: 20px;
+  }
+
+  .policy-h3 {
+    font-size: 17px;
+  }
+}

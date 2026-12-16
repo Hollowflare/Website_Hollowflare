@@ -1,0 +1,46 @@
+/* Design tokens: the only colours, sizes and timings the site uses.
+   Loaded first; every other stylesheet refers to these by name.
+   The thinking behind these values is in FORMATTING.md. */
+
+:root {
+  /* Colours */
+  --navy: #060a1c;
+  --navy-deep: #03050f;
+  --cream: #f4efe6;
+  --text-soft: #d3cec5;
+  --grey: #a9a59d;
+  --grey-muted: #8a867f;
+  --gold-clickable: #ffc857;
+  --gold-hover: #ffd77f;
+  --icy-blue-labels: #7cc4ff;
+
+  /* Surfaces and shadows */
+  --surface-glass: #0b112b8c;
+  --shadow-card: 0 24px 64px #00000059;
+  --shadow-button: 0 6px 24px #ffc85740;
+  --shadow-button-hover: 0 8px 30px #ffc85766;
+
+  /* Typography */
+  --font-heading: Sora, sans-serif;
+  --font-body: "Open Sans", sans-serif;
+
+  /* Spacing */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* Shape */
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-glass: cubic-bezier(.22, .8, .24, 1);
+}
+
+/* Breakpoints (media queries can't use variables, so these are written out where used):
+   991px tablet · 767px large phone · 479px phone · 374px very small phone. */

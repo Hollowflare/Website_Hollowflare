@@ -1,5 +1,7 @@
-/* Base layer: element defaults, tab visibility and the rotating hero line animation.
-   Loads first; colour tokens come from site.css. */
+/* Base: element defaults that every page shares. No classes here.
+   Loaded second, after tokens.css. */
+
+/* ---------- Elements ---------- */
 
 * {
   box-sizing: border-box;
@@ -13,41 +15,14 @@ html {
 body {
   margin: 0;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 1.45;
   background-color: var(--navy);
 }
 
-/* Tabs: only the active pane shows. */
-.tab-pane {
-  display: none;
-}
-
-.tab-pane.is-active {
-  display: block;
-  animation: tab-in .3s ease;
-}
-
-@keyframes tab-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Rotating hero line: 5 phrases, 3.4s each, 17s loop.
-   Each fades in over .3s, holds, fades out over .3s. */
-@media not all and (prefers-reduced-motion: reduce) {
-  .rot-item {
-    animation: rot 17s linear infinite both;
+@media (prefers-reduced-motion: no-preference) {
+  /* Nav links glide to their section instead of jumping. This is the fallback without JS;
+     main.js replaces it with a slower, eased glide. */
+  html {
+    scroll-behavior: smooth;
   }
-  .rot-item:nth-child(2) { animation-delay: 3.4s; }
-  .rot-item:nth-child(3) { animation-delay: 6.8s; }
-  .rot-item:nth-child(4) { animation-delay: 10.2s; }
-  .rot-item:nth-child(5) { animation-delay: 13.6s; }
-}
-
-@keyframes rot {
-  0%     { opacity: 0; animation-timing-function: ease-out; }
-  1.76%  { opacity: 1; }
-  18.24% { opacity: 1; animation-timing-function: ease-in; }
-  20%    { opacity: 0; }
-  100%   { opacity: 0; }
 }

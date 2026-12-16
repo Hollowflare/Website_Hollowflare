@@ -1,0 +1,1123 @@
+/* Components: pieces reused across pages (nav, buttons, type, links, cards, tabs, contact, footer).
+   Each component keeps its responsive and hover rules right after its base rules.
+   Loaded after layout.css. */
+
+/* ---------- Shared interactive states ---------- */
+
+.brand:focus-visible,
+.nav-link:focus-visible,
+.text-link:focus-visible,
+.email:focus-visible,
+.back-link:focus-visible {
+  outline: 2px solid var(--gold-clickable);
+  outline-offset: 4px;
+}
+
+.inline-link:focus-visible,
+.tab-link:focus-visible {
+  outline: 2px solid var(--gold-clickable);
+  outline-offset: 2px;
+}
+
+.nav-link:active,
+.nav-cta:active,
+.text-link:active,
+.email:active,
+.inline-link:active,
+.tab-link:active,
+.back-link:active {
+  opacity: .8;
+}
+
+.footer-col a:focus-visible,
+.footer-logo:focus-visible,
+.footer-top-link:focus-visible {
+  outline: 2px solid var(--gold-clickable);
+  outline-offset: 4px;
+}
+
+/* ---------- Navigation ---------- */
+
+.nav-cta:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+/* A floating glass pill. The nav itself is just a transparent strip pinned to the top;
+   .nav-inner is the glass. It overlays the page, so the hero and policy header leave room for it.
+   main.js adds .is-top while the page is scrolled to the very top (the pill almost disappears),
+   the sliding highlight, and in Chrome/Edge the liquid-glass refraction.
+   Without JS the pill simply stays frosted. */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: var(--space-16) var(--space-24) 0;
+  /* Only the pill catches clicks, not the empty strip around it. */
+  pointer-events: none;
+}
+
+.nav-inner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: 24px;
+  align-items: center;
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 10px 10px 10px 18px;
+  border: 1px solid #ffffff1f;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-glass);
+  /* Bright top edge and faint lower lip: curved glass catching the light. */
+  box-shadow:
+    inset 0 1px 0 #ffffff38,
+    inset 0 -1px 0 #ffffff0d,
+    0 12px 40px #00000059;
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  pointer-events: auto;
+  transition:
+    background-color .6s ease,
+    border-color .6s ease,
+    box-shadow .6s ease;
+}
+
+/* Sheen across the glass: a soft highlight from the top left, fading down the pill. */
+.nav-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    radial-gradient(120% 160% at 18% -60%, #ffffff2e, #ffffff00 55%),
+    linear-gradient(180deg, #ffffff14, #ffffff03 50%, #ffffff00 60%, #ffffff08);
+  transition: opacity .6s ease;
+}
+
+/* At the top of the page, over the hero: the same size, but nearly invisible. */
+.nav.is-top .nav-inner {
+  border-color: #ffffff0a;
+  background-color: #0b112b00;
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+
+.nav.is-top .nav-inner::before {
+  opacity: .3;
+}
+
+/* The liquid-glass refraction (Chrome and Edge): the backdrop bends at the pill's edges.
+   The #liquid-glass SVG filter is built by main.js to match the pill's size. */
+.has-liquid-glass .nav-inner {
+  -webkit-backdrop-filter: blur(3px) url(#liquid-glass) blur(9px) saturate(180%);
+  backdrop-filter: blur(3px) url(#liquid-glass) blur(9px) saturate(180%);
+}
+
+.brand {
+  display: flex;
+  justify-self: start;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.nav-links {
+  position: relative;
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 1;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  color: var(--grey);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.nav-link:hover {
+  color: var(--gold-clickable);
+}
+
+.nav-link.is-current {
+  color: var(--cream);
+}
+
+/* Glowing gold pill that slides behind the link for the section on screen. */
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--w, 0);
+  border: 1px solid #ffc85740;
+  border-radius: var(--radius-pill);
+  background-color: #ffc8571a;
+  box-shadow: 0 0 18px #ffc85733, inset 0 1px 0 #ffffff1f;
+  opacity: 0;
+  transform: translateX(var(--x, 0));
+  pointer-events: none;
+  transition:
+    transform .5s var(--ease-glass),
+    width .5s var(--ease-glass),
+    opacity .3s ease;
+}
+
+.nav-indicator.is-visible {
+  opacity: 1;
+}
+
+/* Set while the page loads, so the nav starts in place instead of animating into it. */
+.nav.is-instant *,
+.nav.is-instant *::before {
+  transition: none !important;
+}
+
+.nav-cta {
+  justify-self: end;
+  padding: 11px var(--space-24);
+  border-radius: var(--radius-pill);
+  background-color: var(--gold-clickable);
+  box-shadow: var(--shadow-button);
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: all .2s;
+}
+
+.nav-cta:hover {
+  background-color: var(--gold-hover);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* A button label with a shorter version for small phones (the privacy page's "Back to home"). */
+.cta-short {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-inner,
+  .nav-inner::before,
+  .nav-indicator {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .nav {
+    padding: 12px 12px 0;
+  }
+
+  .nav-inner {
+    column-gap: 12px;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .nav {
+    padding: 10px 10px 0;
+  }
+
+  .nav-inner {
+    grid-template-columns: auto 1fr auto;
+    column-gap: 4px;
+    padding: 5px 5px 5px 10px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-links {
+    grid-area: 1 / 2 / 2 / 3;
+    flex-wrap: nowrap;
+    justify-content: center;
+    justify-self: center;
+  }
+
+  .nav-link {
+    padding: 7px 7px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .nav-cta {
+    grid-area: 1 / 3 / 2 / 4;
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .cta-long {
+    display: none;
+  }
+
+  .cta-short {
+    display: inline;
+  }
+}
+
+@media screen and (max-width: 374px) {
+  .nav-link {
+    padding: 7px 4px;
+    font-size: 11px;
+  }
+
+  .nav-cta {
+    padding: 8px 10px;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+/* The main call to action inside a page: a solid gold pill, styled like the nav button. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px var(--space-24);
+  border-radius: var(--radius-pill);
+  background-color: var(--gold-clickable);
+  box-shadow: var(--shadow-button);
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .2s, box-shadow .2s, transform .2s;
+}
+
+.btn:hover {
+  background-color: var(--gold-hover);
+  box-shadow: var(--shadow-button-hover);
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.btn:active {
+  opacity: .8;
+}
+
+/* ---------- Typography ---------- */
+
+.eyebrow {
+  margin-top: 0;
+  margin-bottom: var(--space-24);
+  color: var(--gold-clickable);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-24);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+/* The one big title at the top of every page (not the homepage, which uses the wordmark). */
+.page-title {
+  margin-top: 0;
+  margin-bottom: var(--space-24);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+/* The intro paragraph under a page title. */
+.page-lead {
+  margin-top: 0;
+  margin-bottom: var(--space-32);
+  color: var(--text-soft);
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.body {
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--grey);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 991px) {
+  .page-title {
+    font-size: 44px;
+  }
+
+  .page-lead {
+    font-size: 18px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .h2 {
+    font-size: 32px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .page-title {
+    font-size: 34px;
+  }
+
+  .page-lead {
+    font-size: 17px;
+  }
+
+  .eyebrow {
+    margin-bottom: 16px;
+    font-size: 11px;
+  }
+
+  .h2 {
+    font-size: 26px;
+  }
+
+  .body {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Links ---------- */
+
+.text-link {
+  margin-right: var(--space-32);
+  padding-bottom: 2px;
+  border-bottom: 1px solid #ffc85780;
+  color: var(--gold-clickable);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.text-link:hover {
+  color: var(--cream);
+}
+
+.inline-link {
+  border-bottom: 1px solid #ffc85766;
+  color: var(--gold-clickable);
+  text-decoration: none;
+  word-break: break-word;
+  transition: color .2s;
+}
+
+.inline-link:hover {
+  color: var(--cream);
+}
+
+@media screen and (max-width: 767px) {
+  .text-link {
+    display: inline-block;
+    padding-top: 12px;
+    padding-bottom: 4px;
+  }
+}
+
+/* ---------- Cards ---------- */
+
+.principle {
+  padding: var(--space-32);
+  border-radius: var(--radius-card);
+}
+
+.num {
+  margin-top: 0;
+  margin-bottom: var(--space-24);
+  color: var(--icy-blue-labels);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+.principle-title {
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.principle-text {
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--grey);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.game-card,
+.principle,
+.soon-card {
+  position: relative;
+  isolation: isolate;
+  transition:
+    opacity .9s var(--ease-out) var(--d, 0ms),
+    translate .9s var(--ease-out) var(--d, 0ms),
+    transform .4s var(--ease-out),
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+/* The glow sits above the card's background but under its content. */
+.game-card::before,
+.principle::before,
+.soon-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s ease;
+  background-image: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), #ffc8571f, #ff8a2a08 45%, #ffc85700 70%);
+}
+
+/* Tinted glass over the starfield, a soft sheen from the top, and a bright top edge
+   like curved glass catching the light. */
+.game-card,
+.principle,
+.soon-card {
+  border: 1px solid #ffffff1a;
+  background-color: var(--surface-glass);
+  background-image:
+    radial-gradient(120% 70% at 15% -10%, #ffffff12, #ffffff00 60%),
+    linear-gradient(180deg, #ffffff0a, #ffffff00 45%);
+  box-shadow:
+    inset 0 1px 0 #ffffff24,
+    inset 0 -1px 0 #ffffff08,
+    var(--shadow-card);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* The edge lights up near the cursor: a gold glow drawn only on the card's 1px rim. */
+.game-card::after,
+.principle::after,
+.soon-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s ease;
+  background-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), #fff1c8, var(--gold-clickable) 30%, #ff7a1a66 55%, #ff7a1a00 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+@media screen and (max-width: 991px) {
+  .principle {
+    padding: 24px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .principle-title {
+    font-size: 22px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .principle-title {
+    font-size: 19px;
+  }
+
+  .principle-text {
+    font-size: 15px;
+  }
+}
+
+@media (hover: hover) {
+  .game-card:hover::before,
+  .principle:hover::before,
+  .soon-card:hover::before {
+    opacity: 1;
+  }
+
+  .game-card:hover,
+  .principle:hover {
+    border-color: #ffc8575c;
+    box-shadow: 0 30px 80px #00000073, 0 12px 48px -12px #ff8a2a40;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .game-card:hover { transform: translateY(-3px); }
+
+  .principle:hover { transform: translateY(-6px); }
+}
+
+@media (hover: hover) {
+  .game-card:hover::after,
+  .principle:hover::after,
+  .soon-card:hover::after {
+    opacity: 1;
+  }
+
+  /* The lit rim does the work now, so the plain border only brightens a little. */
+  .game-card:hover,
+  .principle:hover {
+    border-color: #ffffff2e;
+    box-shadow:
+      inset 0 1px 0 #ffffff33,
+      inset 0 -1px 0 #ffffff0d,
+      0 30px 80px #00000073,
+      0 12px 48px -12px #ff8a2a40;
+  }
+}
+
+/* ---------- Tabs ---------- */
+
+/* Tabs: only the active pane shows. */
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.is-active {
+  display: block;
+  animation: tab-in .3s ease;
+}
+
+@keyframes tab-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tabs {
+  margin-top: var(--space-24);
+  margin-bottom: var(--space-24);
+}
+
+.tab-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--space-16);
+}
+
+.tab-link {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid #f4efe629;
+  border-radius: var(--radius-pill);
+  background-color: #f4efe60a;
+  color: var(--grey);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: all .2s;
+}
+
+.tab-link:hover {
+  border-color: var(--gold-clickable);
+  color: var(--cream);
+}
+
+/* Must come after :hover so the active tab keeps its colours under the cursor. */
+.tab-link.is-active {
+  border-color: var(--gold-clickable);
+  background-color: var(--gold-clickable);
+  color: var(--navy);
+}
+
+@media screen and (max-width: 767px) {
+  .tab-link {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    line-height: 1.5;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .tab-menu {
+    flex-wrap: nowrap;
+    column-gap: 4px;
+  }
+
+  .tab-link {
+    flex: auto;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Contact and email ---------- */
+
+.contact {
+  background-image: radial-gradient(50% 70% at 50% 100%, #ffc8571a 0%, #060a1c00 70%);
+}
+
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: var(--space-32);
+}
+
+.email {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ffc85766;
+  color: var(--gold-clickable);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    color .2s,
+    opacity .9s var(--ease-out) var(--d, 0ms),
+    translate .9s var(--ease-out) var(--d, 0ms);
+}
+
+.email:hover {
+  color: var(--cream);
+}
+
+/* A round glass button with the copy icon, beside the email.
+   main.js shows it and swaps the icon for a tick for a moment after copying. */
+.copy-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #ffffff26;
+  border-radius: 50%;
+  background-color: var(--surface-glass);
+  box-shadow: inset 0 1px 0 #ffffff1f;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--grey);
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+
+.copy-btn svg {
+  grid-area: 1 / 1;
+  transition: opacity .2s ease, transform .3s var(--ease-glass);
+}
+
+.copy-btn .icon-check {
+  opacity: 0;
+  transform: scale(.5);
+}
+
+.copy-btn:hover {
+  border-color: #ffc85780;
+  color: var(--cream);
+}
+
+.copy-btn.is-copied .icon-copy {
+  opacity: 0;
+  transform: scale(.5);
+}
+
+.copy-btn.is-copied .icon-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid var(--gold-clickable);
+  outline-offset: 3px;
+}
+
+.copy-btn.is-copied {
+  border-color: var(--gold-clickable);
+  background-color: #ffc8571f;
+  color: var(--gold-clickable);
+}
+
+.copy-btn[hidden] {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .email {
+    font-size: 18px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .email {
+    font-size: 17px;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+/* Logo and tagline on the left, link columns on the right, and a huge faint wordmark
+   that fades off the bottom of the page.
+   A solid, deeper navy covers the starfield so the footer reads as the end of the page. */
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--space-96);
+  background: linear-gradient(180deg, var(--navy) 0, var(--navy-deep) 320px);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.footer-logo img {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+.footer-brand {
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+
+.footer-tagline {
+  max-width: 340px;
+  margin: var(--space-16) 0 0;
+  color: var(--grey);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 64px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-head {
+  margin: 0 0 4px;
+  color: var(--gold-clickable);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.footer-col a,
+.footer-top-link {
+  color: var(--grey);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.footer-col a:hover,
+.footer-top-link:hover {
+  color: var(--cream);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-64);
+  padding-top: var(--space-24);
+  border-top: 1px solid #ffffff0f;
+}
+
+.footer-copy {
+  color: var(--grey-muted);
+  font-size: 13px;
+}
+
+.footer-top-link {
+  font-size: 13px;
+}
+
+/* The wordmark in its own colours, but barely there, fading out as it reaches the bottom edge.
+   Its lit copies (torchlight and flare sweep) and the click burst are in effects.css. */
+.footer-wordmark {
+  position: relative;
+  max-width: 1400px;
+  margin: var(--space-32) auto -3vw;
+  padding: 0 24px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fw-stack {
+  position: relative;
+  -webkit-mask-image: linear-gradient(#000 25%, #0000 100%);
+  mask-image: linear-gradient(#000 25%, #0000 100%);
+}
+
+.fw {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fw-base {
+  opacity: .1;
+}
+
+/* The lit copies sit exactly on top of the faint one and stay hidden until used. */
+.fw-torch,
+.fw-sweep {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Torchlight (mouse only): a full-colour copy shows through a soft circle around the cursor. */
+.footer-wordmark.has-torch {
+  cursor: pointer;
+}
+
+.fw-torch {
+  -webkit-mask-image: radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), #000 0%, #0009 45%, #0000 75%);
+  mask-image: radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), #000 0%, #0009 45%, #0000 75%);
+  transition: opacity .4s ease;
+}
+
+.footer-wordmark.is-lit .fw-torch {
+  opacity: 1;
+}
+
+/* Flare sweep: when the footer comes into view, a band of light runs across the letters once. */
+.fw-sweep {
+  -webkit-mask-image: linear-gradient(100deg, #0000 40%, #000 50%, #0000 60%);
+  mask-image: linear-gradient(100deg, #0000 40%, #000 50%, #0000 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  filter: drop-shadow(0 0 18px #ffc857aa);
+}
+
+@keyframes fw-sweep {
+  0% { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  85% { opacity: 1; }
+  100% { opacity: 0; -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+}
+
+/* Click burst: just the flare's bright shine (glow, streaks and sparkle), from where you clicked.
+   main.js places it at the click and removes it when it has faded. */
+.fw-burst {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.fw-burst span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* The glow and white-hot core. */
+.fw-burst .b-glow {
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(closest-side, #fffbea, #fff3c4e6 12%, #ffc85799 35%, #ff7a1a33 60%, #ff7a1a00);
+  mix-blend-mode: screen;
+}
+
+/* The long horizontal streak and the shorter vertical spike. */
+.fw-burst .b-streak {
+  width: 280px;
+  height: 3px;
+  background-image: linear-gradient(90deg, #ffc85700, #fffbea 50%, #ff9a3c00);
+}
+
+.fw-burst .b-spike {
+  width: 3px;
+  height: 96px;
+  background-image: linear-gradient(180deg, #ffc85700, #fffbea 50%, #ff9a3c00);
+}
+
+/* The diagonal sparkle. */
+.fw-burst .b-x1,
+.fw-burst .b-x2 {
+  width: 80px;
+  height: 2px;
+  background-image: linear-gradient(90deg, #ffc85700, #fffbea 50%, #ff9a3c00);
+}
+
+.fw-burst .b-x1 { rotate: 45deg; }
+
+.fw-burst .b-x2 { rotate: -45deg; }
+
+.fw-burst .b-glow { animation: b-glow 1.4s cubic-bezier(.2, .7, .2, 1) both; }
+
+.fw-burst .b-streak { animation: b-streak 1.2s cubic-bezier(.2, .7, .2, 1) both; }
+
+.fw-burst .b-spike { animation: b-spike 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+
+.fw-burst .b-x1,
+.fw-burst .b-x2 { animation: b-spark 1s cubic-bezier(.2, .7, .2, 1) .05s both; }
+
+@keyframes b-glow {
+  0% { opacity: 0; scale: .2; }
+  15% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1.6; }
+}
+
+@keyframes b-streak {
+  0% { opacity: 0; scale: 0 1; }
+  20% { opacity: 1; scale: 1 1; }
+  100% { opacity: 0; scale: 1.3 .6; }
+}
+
+@keyframes b-spike {
+  0% { opacity: 0; scale: 1 0; }
+  20% { opacity: 1; scale: 1 1; }
+  100% { opacity: 0; scale: .6 1.2; }
+}
+
+@keyframes b-spark {
+  0% { opacity: 0; scale: 0; }
+  25% { opacity: .9; scale: 1; }
+  100% { opacity: 0; scale: .6; }
+}
+
+/* The wave: a band of light travels from the click all the way to the far end of the word,
+   lighting each letter in full colour as it passes.
+   main.js drives it frame by frame (--wr is how far the light has travelled) and removes it after. */
+.fw-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at var(--wx) var(--wy), #0000 calc(var(--wr, 0px) - 120px), #000 calc(var(--wr, 0px) - 30px), #000 var(--wr, 0px), #0000 calc(var(--wr, 0px) + 40px));
+  mask-image: radial-gradient(circle at var(--wx) var(--wy), #0000 calc(var(--wr, 0px) - 120px), #000 calc(var(--wr, 0px) - 30px), #000 var(--wr, 0px), #0000 calc(var(--wr, 0px) + 40px));
+  filter: drop-shadow(0 0 14px #ffc857aa);
+}
+
+@keyframes b-fade {
+  0%, 100% { opacity: 0; }
+  20% { opacity: 1; }
+}
+
+@media screen and (max-width: 991px) {
+  .footer-cols {
+    gap: 40px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .footer {
+    padding-top: 64px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 32px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fw-sweep.is-playing {
+    animation: fw-sweep 1.8s cubic-bezier(.4, 0, .2, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Reduced motion: the shine simply fades in and out where you clicked. */
+  .fw-burst .b-glow,
+  .fw-burst .b-streak,
+  .fw-burst .b-spike,
+  .fw-burst .b-x1,
+  .fw-burst .b-x2 {
+    animation-name: b-fade;
+  }
+}

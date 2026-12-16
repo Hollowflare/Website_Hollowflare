@@ -11,24 +11,56 @@ Open `index.html` in a browser.
 ## Structure
 
 ```
-index.html        Home page: hero, portfolio, beliefs, about, contact
-privacy.html      Privacy policy for Two Faced: Imposter Games
-IDEAS.md          Backlog of ideas and improvements for the site
-css/base.css      Element defaults, tab visibility, rotating hero line animation
-css/site.css      Design tokens, layout, components, responsive rules
-css/effects.css   Starfield background, hero layout and eclipse animation, scroll reveal, card hover glow
-js/main.js        Game tabs, scroll reveal, card cursor glow
-images/           Logo, mark, game artwork, favicon, share image
+index.html            Home page: hero, portfolio, beliefs, about, contact
+twofaced.html         Game page for Two Faced: Imposter Games (phone screens and store buttons are placeholders)
+about.html            About us: the story behind the name, the studio (photo is a placeholder), live Sydney clock
+privacy.html          Privacy policy for Two Faced: Imposter Games
+404.html              "Lost in the dark" page for missing links
+
+css/tokens.css        Design tokens: colours, surfaces, shadows, fonts, spacing, radii, easing
+css/base.css          Element defaults (no classes)
+css/layout.css        Page shell and starfield, containers, sections and dividers, grid, scroll reveal
+css/components.css    Shared pieces: nav, buttons, type, links, cards, tabs, contact, footer
+css/pages/*.css       One file per page (home, twofaced, about, privacy, 404) for styles used only there
+
+js/main.js            All behaviour: one init function per feature, shared by every page
+images/               Logo, mark, game artwork, stars, favicon, share image
+
+ARCHITECTURE.md       Code architecture: leading practices, what this site does and does not do yet, next steps
+FORMATTING.md         Formatting guide: spacing, type, colour and component rules, plus a pre-launch checklist
+IDEAS.md              Backlog of ideas and improvements for the site
 ```
 
-Colours, fonts, spacing and radii are CSS variables at the top of `css/site.css`.
+### How the CSS fits together
 
-The stylesheets load in the order base, site, effects, and later files override earlier ones, so keep that order.
+Every page loads the same four shared files, then its own page file, always in this order:
+
+```html
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages/<page>.css">
+```
+
+Each layer builds on the ones before it, from general to specific. Within a file, each section keeps its
+responsive (`@media`) and hover rules directly after its base rules, so everything about a component is in one place.
+
+- Something used on more than one page goes in `components.css`; something used on one page goes in that page's file.
+- A new page gets its own `css/pages/<page>.css`, even if it starts small.
+- Images referenced from `css/pages/` need `../../images/`.
+
+### Shared HTML
+
+The nav, footer and `<head>` are repeated in each HTML file (there is no build step to share them).
+When you change one, change it on every page.
 
 ## Conventions
 
 - State classes are `is-*` (for example `is-active`).
-- Use the design tokens instead of repeating raw colour, font or spacing values.
+- Use the design tokens in `css/tokens.css` instead of repeating raw colour, font or spacing values.
+- Breakpoints are 991px (tablet), 767px (large phone), 479px (phone) and 374px (very small phone); use only these.
+- Formatting rules (spacing, type scale, line heights) are in `FORMATTING.md`.
 - All motion respects `prefers-reduced-motion`, and the page works without JavaScript.
 - `js/main.js` is a plain script rather than an ES module, so the site still opens straight from disk.
 - `.editorconfig` sets the formatting: UTF-8, LF, 2-space indent.
