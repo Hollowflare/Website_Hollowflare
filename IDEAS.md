@@ -1,18 +1,10 @@
 # Ideas and improvements
 
-A running list of ideas for the Hollowflare site. New suggestions go here, and finished ones move to **Done** at the bottom.
+A running list of ideas for the Hollowflare site. New suggestions go here; once one is built it is removed (the code is the record).
 
-Status: `[ ]` not started · `[~]` in progress · `[x]` done
+Status: `[ ]` not started · `[~]` in progress
 
 ---
-
-## Header
-
-- [ ] **Floating glass pill nav.** Replace the full-width bar with a rounded pill that floats 16px from the top. Frosted glass: heavy blur, boosted saturation, faint white tint, and a thin bright top edge so it reads as curved glass catching the light.
-- [ ] **Nav reacts to scroll.** Nearly invisible over the hero; shrinks slightly and frosts more as you scroll down.
-- [ ] **Active section highlight.** A glowing gold pill slides behind whichever nav link matches the section on screen.
-- [ ] **True "liquid glass" refraction (optional).** An SVG displacement filter makes the background bend at the pill's edges. Chrome and Edge only; other browsers fall back to plain frosted glass.
-- [ ] **Scroll progress line.** A thin gold line along the bottom of the nav that fills as you scroll.
 
 ## Homepage sections
 
@@ -34,6 +26,10 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] **Email signup.** "Get notified when the next flare drops." *Needs: a service such as Buttondown or Mailchimp.*
 - [ ] **Stats or player reviews.** Only with real numbers or real quotes.
 
+## Navigation
+
+- [ ] **Fuller nav on the privacy page.** The glass pill there holds only the logo, so it looks empty. Add the main links (pointing back to the homepage sections) or a "Back to home" link inside the pill.
+
 ## New pages
 
 - [ ] **Two Faced page.** A full landing page for the game: hero, the four modes, screenshots, how to play, FAQ and download buttons. The page to share and to link from the App Store. *Needs: screenshots and store links.*
@@ -48,13 +44,3 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] **Distinctive heading font.** Keep Montserrat for the logo, but try a more characterful heading font (Sora, Space Grotesk or Clash Display).
 - [ ] **Pick "I" or "we".** The page mixes "Our belief" and "Contact Us" with "my studio" and "I read everything". Choose one voice.
 - [ ] **Fix "Contact US".** The contact section label has an uppercase "US".
-
----
-
-## Done
-
-- [x] **Animated eclipse hero.** The eclipse holds in totality, the moon slides aside, and the flare bursts with a flash and bloom; the text rises in once the animation finishes.
-- [x] **Atmosphere.** A fixed starfield, fine film grain and a dark vignette behind the whole site.
-- [x] **Motion.** Sections fade and rise in on scroll; cards lift on hover with a glow that follows the cursor. Everything respects reduced motion.
-- [x] **Sticky nav fix.** The nav now stays pinned while scrolling.
-- [x] **Removed the `hf-` prefix** from all class, animation and ID names.

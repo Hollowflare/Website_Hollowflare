@@ -30,6 +30,9 @@
   /* Shape */
   --radius-card: 24px;
   --radius-pill: 999px;
+
+  /* Motion */
+  --ease-glass: cubic-bezier(.22, .8, .24, 1);
 }
 
 /* ---------- Page and layout ---------- */
@@ -102,17 +105,25 @@
 
 /* ---------- Navigation ---------- */
 
+/* A floating glass pill. The nav itself is just a transparent strip pinned to the top;
+   .nav-inner is the glass. It overlays the page, so the hero and policy header leave room for it.
+   main.js adds .is-top while the page is scrolled to the very top (the pill almost disappears),
+   the sliding highlight, and in Chrome/Edge the liquid-glass refraction.
+   Without JS the pill simply stays frosted. */
 .nav {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  background-color: #060a1ccc;
-  border-bottom: 1px solid #ffc8571a;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  padding: var(--space-16) var(--space-24) 0;
+  /* Only the pill catches clicks, not the empty strip around it. */
+  pointer-events: none;
 }
 
 .nav-inner {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   column-gap: 24px;
@@ -120,7 +131,54 @@
   max-width: 1160px;
   margin-left: auto;
   margin-right: auto;
-  padding: var(--space-16) var(--space-32);
+  padding: 10px 10px 10px 18px;
+  border: 1px solid #ffffff1f;
+  border-radius: var(--radius-pill);
+  background-color: #0b112b8c;
+  /* Bright top edge and faint lower lip: curved glass catching the light. */
+  box-shadow:
+    inset 0 1px 0 #ffffff38,
+    inset 0 -1px 0 #ffffff0d,
+    0 12px 40px #00000059;
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  pointer-events: auto;
+  transition:
+    background-color .6s ease,
+    border-color .6s ease,
+    box-shadow .6s ease;
+}
+
+/* Sheen across the glass: a soft highlight from the top left, fading down the pill. */
+.nav-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    radial-gradient(120% 160% at 18% -60%, #ffffff2e, #ffffff00 55%),
+    linear-gradient(180deg, #ffffff14, #ffffff03 50%, #ffffff00 60%, #ffffff08);
+  transition: opacity .6s ease;
+}
+
+/* At the top of the page, over the hero: the same size, but nearly invisible. */
+.nav.is-top .nav-inner {
+  border-color: #ffffff0a;
+  background-color: #0b112b00;
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+
+.nav.is-top .nav-inner::before {
+  opacity: .3;
+}
+
+/* The liquid-glass refraction (Chrome and Edge): the backdrop bends at the pill's edges.
+   The #liquid-glass SVG filter is built by main.js to match the pill's size. */
+.has-liquid-glass .nav-inner {
+  -webkit-backdrop-filter: blur(3px) url(#liquid-glass) blur(9px) saturate(180%);
+  backdrop-filter: blur(3px) url(#liquid-glass) blur(9px) saturate(180%);
 }
 
 .brand {
@@ -137,29 +195,75 @@
 }
 
 .nav-links {
+  position: relative;
   display: flex;
   justify-self: center;
   align-items: center;
+  gap: 4px;
 }
 
 .nav-link {
-  margin-left: var(--space-16);
-  margin-right: var(--space-16);
+  position: relative;
+  z-index: 1;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
   color: var(--grey);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: .01em;
   text-decoration: none;
-  transition: color .2s;
+  transition: color .3s;
 }
 
 .nav-link:hover {
   color: var(--gold-clickable);
 }
 
+.nav-link.is-current {
+  color: var(--cream);
+}
+
+/* Glowing gold pill that slides behind the link for the section on screen. */
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--w, 0);
+  border: 1px solid #ffc85740;
+  border-radius: var(--radius-pill);
+  background-color: #ffc8571a;
+  box-shadow: 0 0 18px #ffc85733, inset 0 1px 0 #ffffff1f;
+  opacity: 0;
+  transform: translateX(var(--x, 0));
+  pointer-events: none;
+  transition:
+    transform .5s var(--ease-glass),
+    width .5s var(--ease-glass),
+    opacity .3s ease;
+}
+
+.nav-indicator.is-visible {
+  opacity: 1;
+}
+
+/* Set while the page loads, so the nav starts in place instead of animating into it. */
+.nav.is-instant *,
+.nav.is-instant *::before {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-inner,
+  .nav-inner::before,
+  .nav-indicator {
+    transition: none;
+  }
+}
+
 .nav-cta {
   justify-self: end;
-  padding: 12px var(--space-24);
+  padding: 11px var(--space-24);
   border-radius: var(--radius-pill);
   background-color: var(--gold-clickable);
   box-shadow: 0 6px 24px #ffc85740;
@@ -538,7 +642,8 @@
 }
 
 .policy-head {
-  padding-top: var(--space-96);
+  /* Extra top room: the floating nav sits over this. */
+  padding-top: 144px;
   padding-bottom: var(--space-48);
   background-image: radial-gradient(60% 80% at 50% 0, #ffc8571a 0%, #060a1c00 70%);
 }
@@ -673,17 +778,20 @@
 /* ---------- Large phone ---------- */
 
 @media screen and (max-width: 767px) {
+  .nav {
+    padding: 12px 12px 0;
+  }
+
   .nav-inner {
-    padding-left: 24px;
-    padding-right: 24px;
+    column-gap: 12px;
+  }
+
+  .nav-links {
+    gap: 0;
   }
 
   .nav-link {
-    display: inline-block;
-    margin-left: 8px;
-    margin-right: 8px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding: 8px 12px;
     font-size: 14px;
   }
 
@@ -769,7 +877,7 @@
   }
 
   .policy-head {
-    padding-top: 64px;
+    padding-top: 112px;
     padding-bottom: 32px;
   }
 
@@ -790,29 +898,30 @@
 /* ---------- Small phone ---------- */
 
 @media screen and (max-width: 479px) {
+  .nav {
+    padding: 10px 10px 0;
+  }
+
   .nav-inner {
     grid-template-columns: auto 1fr auto;
-    column-gap: 8px;
-    row-gap: 0;
-    padding: 8px 16px;
+    column-gap: 4px;
+    padding: 5px 5px 5px 10px;
   }
 
   .brand-mark {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
 
   .nav-links {
     grid-area: 1 / 2 / 2 / 3;
     flex-wrap: nowrap;
     justify-content: center;
-    justify-self: stretch;
+    justify-self: center;
   }
 
   .nav-link {
-    margin-left: 2px;
-    margin-right: 2px;
-    padding: 8px 4px;
+    padding: 7px 7px;
     font-size: 12px;
     white-space: nowrap;
   }

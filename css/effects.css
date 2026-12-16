@@ -5,6 +5,14 @@
   --ease-out: cubic-bezier(.2, .7, .2, 1);
 }
 
+/* Nav links glide to their section instead of jumping. This is the fallback without JS;
+   main.js replaces it with a slower, eased glide. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ---------- Atmosphere: starfield, grain, vignette ---------- */
 
 /* The page sits above the fixed starfield layers on body. */
@@ -52,11 +60,12 @@ body::after {
 
 .hero {
   position: relative;
-  min-height: calc(100vh - 76px);
-  min-height: calc(100svh - 76px);
+  /* Full screen: the floating nav sits over the top of the hero, so leave room for it. */
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding-top: var(--space-64);
+  padding-top: 128px;
   padding-bottom: var(--space-96);
   background-image: radial-gradient(55% 50% at 50% 30%, #ffc8571c 0%, #ff8a2a08 45%, #060a1c00 72%);
 }
@@ -87,6 +96,7 @@ body::after {
 
 .eclipse-halo,
 .eclipse-corona,
+.eclipse-rim,
 .eclipse-moon {
   transform-origin: 200px 200px;
 }
@@ -160,7 +170,9 @@ body::after {
   }
 
   .eclipse-rim {
-    animation: rim-brighten 1.2s ease-in 3.1s both;
+    animation:
+      rim-brighten 1.2s ease-in 3.1s both,
+      rim-settle 1.4s cubic-bezier(.6, 0, .3, 1) 3s both;
   }
 
   .eclipse-halo {
@@ -232,6 +244,12 @@ body::after {
 @keyframes rim-brighten {
   from { opacity: .18; }
   to { opacity: 1; }
+}
+
+/* During totality the ring hugs the moon more tightly, then widens to full size as the moon slides away. */
+@keyframes rim-settle {
+  from { transform: scale(.96); }
+  to { transform: scale(1); }
 }
 
 @keyframes flare-burst {
@@ -363,7 +381,7 @@ body::after {
 @media screen and (max-width: 767px) {
   .hero {
     min-height: 0;
-    padding-top: var(--space-48);
+    padding-top: 112px;
     padding-bottom: var(--space-64);
   }
 
