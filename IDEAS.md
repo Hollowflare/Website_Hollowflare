@@ -17,9 +17,10 @@ Status: `[ ]` not started · `[~]` in progress
 ## Look and copy
 
 - [ ] **Headings for Portfolio and Our belief.** On the homepage, About and Contact each have a heading under their small label ("Behind the flare", "Say hello."), but Portfolio and Our belief go straight from the label to the cards. Adding a short heading to each would make every section open the same way.
-- [ ] **About page photo.** Swap the "Photo coming soon" frame on about.html for a real photo of the team or workspace (a comment marks the spot). *Needs: a photo.*
-- [ ] **Shorter hero headline.** Lead with something punchy like "Less thinking, more making" and drop the long eclipse sentence from the hero (the About page now tells that story).
+- [ ] **About page photos.** Swap the three "Photo coming soon" frames beside the About me letter on about.html for real photos (save as images/me-1.jpg, me-2.jpg, me-3.jpg; a comment marks the spot). Photo 1 sits by the opening, 2 by the "regret" paragraph, 3 by the close. Portrait (4:5) crops best on desktop. *Needs: three photos.*
+- [ ] **Shorter hero headline.** Lead with something punchy like "Less thinking, more making". The long eclipse sentence explains the name, so if it leaves the hero it needs a new home (the About page no longer has a section on the name).
 
 ## Code
 
-- [ ] **Architecture next steps.** The "Recommended next steps" list at the end of ARCHITECTURE.md: skip link and accessibility audit, `@layer` cascade layers, a Content Security Policy, data-attribute JS hooks, self-hosted fonts, sitemap/robots/canonical tags, linting, visual regression tests and CI. Remove each from that list as it's done.
+- [ ] **Architecture next steps.** The "Recommended next steps" list at the end of ARCHITECTURE.md: skip link and accessibility audit, `@layer` cascade layers, a Content Security Policy, data-attribute JS hooks, sitemap/robots/canonical tags, linting, visual regression tests and CI. Remove each from that list as it's done.
+- [ ] **Matched stand-in fonts.** If a first-time visitor on a slow connection sees the text jump when the fonts arrive, add fallback fonts sized to match Sora and Open Sans (size-adjust) so the swap doesn't move any lines.

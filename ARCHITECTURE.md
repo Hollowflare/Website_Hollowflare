@@ -210,12 +210,11 @@ A guide to how a website's code should be organised, and how the Hollowflare sit
 **The practice.** Use the lightest image formats and give images fixed sizes so the page doesn't jump. Load fonts efficiently. Minify files and set them to be cached.
 
 **Here.**
-- **Done:** artwork is mostly SVG, which is small and sharp at any size. Fonts load with `preconnect` and `display=swap`, so text shows immediately in a fallback font. Each page loads only its own page stylesheet.
+- **Done:** artwork is mostly SVG, which is small and sharp at any size. The two fonts are hosted with the site (`fonts/`, one small variable-font file each) and preloaded in every page's `<head>`, so they arrive with the page and text doesn't redraw when they load. `font-display: swap` keeps text visible if a font is ever slow. Each page loads only its own page stylesheet.
 - **Not done:** CSS and JavaScript aren't minified (that needs a build step). Images don't use lazy loading, though there are few images.
-- **Not done:** fonts come from Google's servers rather than being hosted with the site. Hosting them yourself is faster and more private.
 - **Not done:** there are no version numbers on file names, so browsers may keep showing an old cached version for a while after an update.
 
-**Recommendation.** Self-host the two fonts. Add minification and cache-busting if a build step is ever introduced.
+**Recommendation.** Add minification and cache-busting if a build step is ever introduced.
 
 ---
 
@@ -269,7 +268,7 @@ A guide to how a website's code should be organised, and how the Hollowflare sit
 
 **Here.** There is no policy. The risk is low for a static site with no forms or user accounts. GitHub Pages can't set custom headers, but a policy can be set with a `<meta>` tag.
 
-**Recommendation.** Add a `<meta http-equiv="Content-Security-Policy">` allowing only the site itself and Google Fonts. This is now possible because the last inline script has been removed.
+**Recommendation.** Add a `<meta http-equiv="Content-Security-Policy">` allowing only the site itself (the fonts are now hosted with the site, so no outside sources are needed). This is now possible because the last inline script has been removed.
 
 ### 23. Search engine basics — Partly
 
@@ -306,8 +305,7 @@ In order of value for effort:
 3. **Add explicit `@layer` cascade layers**, with a before-and-after comparison.
 4. **Add a Content Security Policy** `<meta>` tag.
 5. **Switch the remaining JavaScript hooks** from classes to `data-*` attributes.
-6. **Self-host the fonts.**
-7. **Add `sitemap.xml`, `robots.txt` and canonical tags** once the domain is final.
-8. **Install Node.js, then add Stylelint, an HTML validator and Prettier.**
-9. **Add visual regression tests and GitHub Actions** to run everything automatically.
-10. **Move to a static site generator** if the site grows beyond about 8 to 10 pages.
+6. **Add `sitemap.xml`, `robots.txt` and canonical tags** once the domain is final.
+7. **Install Node.js, then add Stylelint, an HTML validator and Prettier.**
+8. **Add visual regression tests and GitHub Actions** to run everything automatically.
+9. **Move to a static site generator** if the site grows beyond about 8 to 10 pages.

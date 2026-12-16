@@ -18,9 +18,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="images/webclip-256.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/webclip-256.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap">
+  <!-- Fonts are hosted with the site and fetched first, so text doesn't redraw when they arrive. -->
+  <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -140,7 +140,7 @@
               <h2 class="game-title">Two Faced: Imposter Games</h2>
               <p class="game-tagline">Social deduction party games with friends: Imposter, Mafia, Spy and Bomber</p>
 
-              <a href="twofaced.html" class="btn game-cta">See the game <span aria-hidden="true">→</span></a>
+              <a href="twofaced.html" class="btn game-cta">See the game</a>
 
               <div class="game-links">
                 <a href="privacy.html" class="text-link">Privacy Policy</a>

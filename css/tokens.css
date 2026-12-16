@@ -2,6 +2,26 @@
    Loaded first; every other stylesheet refers to these by name.
    The thinking behind these values is in FORMATTING.md. */
 
+/* Fonts, hosted with the site (fonts/) rather than fetched from Google: they arrive with
+   the page, so text doesn't first draw in a fallback font and then jump when the real
+   one loads. Each file is a variable font covering every weight the site uses, latin
+   characters only. Both are open-source (SIL Open Font License). */
+@font-face {
+  font-family: Sora;
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("../fonts/sora-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/open-sans-latin.woff2") format("woff2");
+}
+
 :root {
   /* Colours */
   --navy: #060a1c;

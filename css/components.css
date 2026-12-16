@@ -211,8 +211,8 @@
   box-shadow: var(--shadow-button-hover);
 }
 
-/* A button label with a shorter version for small phones (the privacy page's "Back to home"). */
-.cta-short {
+/* A nav label with a shorter version for small phones ("Back to home" → "Home", "The studio" → "Studio"). */
+.label-short {
   display: none;
 }
 
@@ -279,11 +279,11 @@
     white-space: nowrap;
   }
 
-  .cta-long {
+  .label-long {
     display: none;
   }
 
-  .cta-short {
+  .label-short {
     display: inline;
   }
 }

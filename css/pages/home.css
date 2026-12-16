@@ -24,7 +24,12 @@
 
 .eclipse {
   position: relative;
+  /* Shrinks on shorter screens so the hero and the whole phrase strip under it fit in the
+     first view (the rest of the hero and the strip need about 450px). 320px at most;
+     below about 630px tall it stops shrinking and the strip falls below the fold. */
   width: 320px;
+  width: clamp(180px, 100vh - 450px, 320px);
+  width: clamp(180px, 100svh - 450px, 320px);
   max-width: 70vw;
   margin: 0 auto var(--space-8);
 }
@@ -186,6 +191,7 @@
      3.0 - 4.4  The moon slides aside and the rim catches the light.
      3.9        The flare breaks free: flash, burst, bloom across the hero.
      5.4 - 6.8  Once the flare settles, the words rise in.
+     5.9 - 7.0  Then the phrase strip fades in underneath.
      5.5 +      It keeps breathing and twinkling. */
   .eclipse-moon {
     animation: moon-drift 1.4s cubic-bezier(.6, 0, .3, 1) 3s both;
@@ -291,7 +297,7 @@
 
 /* Between the hero and the portfolio: the studio's phrases drift slowly from right to left,
    separated by small gold glints, fading out at both edges. The track holds the phrases twice,
-   so moving it by half its width loops seamlessly. Hovering pauses it; reduced motion keeps it still. */
+   so moving it by half its width loops seamlessly. Reduced motion keeps it still. */
 .phrase-strip {
   overflow: hidden;
   padding: 20px 0 var(--space-96);
@@ -338,6 +344,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .phrase-track {
     animation: phrase-drift 266s linear infinite;
+  }
+
+  /* Held back until the hero words have risen (see the hero timeline above), so the first
+     thing anyone sees is the eclipse animation, not phrases drifting past underneath it. */
+  .phrase-strip {
+    animation: rise 1.1s var(--ease-out) 5.85s both;
   }
 }
 

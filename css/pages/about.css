@@ -64,67 +64,65 @@
   }
 }
 
-/* ---------- The name ---------- */
+/* ---------- About me ---------- */
 
-.ab-split {
-  display: flex;
-  align-items: center;
-  gap: 72px;
+/* Magazine layout: the letter is one centred reading column, and the three photos alternate
+   left, right, left with the text wrapping around them. The photos stay inside the column,
+   so the eyebrow, photos and text all share the same left and right edges. They sit at the
+   start of paragraphs 1, 3 and 4, spread through the letter. On phones there's no room to
+   wrap, so they fall between the paragraphs. */
+.ab-letter {
+  max-width: 744px; /* 680px of text plus the container's side padding */
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.ab-mark {
-  flex: none;
-  width: 240px;
-  height: 240px;
-  filter: drop-shadow(0 0 40px #ffc85740);
+/* Contains the last float, so the section ends below whichever is lower: text or photo. */
+.ab-letter::after {
+  content: "";
+  display: block;
+  clear: both;
 }
 
-.ab-split-text {
-  flex: 1;
-  min-width: 0;
+.ab-letter .ab-photo {
+  width: 40%;
+  margin-top: 6px; /* lines the photo's top up with the first line of text beside it */
+  margin-bottom: var(--space-16);
 }
 
-.ab-split-text .body + .body {
-  margin-top: var(--space-16);
+.ab-letter-photo-1,
+.ab-letter-photo-3 {
+  float: left;
+  margin-right: var(--space-32);
 }
 
-.ab-quote {
-  padding-left: var(--space-24);
-  border-left: 2px solid var(--gold-clickable);
-  color: var(--cream);
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 500;
+.ab-letter-photo-2 {
+  float: right;
+  margin-left: var(--space-32);
 }
 
-@media screen and (max-width: 991px) {
-  .ab-split {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 40px;
-  }
-
-  .ab-mark {
-    width: 160px;
-    height: 160px;
-  }
+/* The letter: reading width (about 75 characters a line) and softer, brighter text. */
+.ab-letter .body {
+  margin: 0 0 var(--space-24);
+  color: var(--text-soft);
+  /* Exception to the usual text rules, on purpose: the letter is shown exactly as written,
+     so spacing is kept as typed instead of being collapsed by the browser. */
+  white-space: pre-wrap;
+  /* Avoids a lone word on a paragraph's last line (browsers without it simply ignore it). */
+  text-wrap: pretty;
 }
 
-@media screen and (max-width: 479px) {
-  .ab-quote {
-    font-size: 17px;
-  }
+.ab-letter .body:last-child {
+  margin-bottom: 0;
 }
 
-/* ---------- The studio ---------- */
-
+/* Portrait frame for each photo. */
 .ab-photo {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 16 / 7;
-  margin-top: var(--space-32);
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border: 1px solid #ffffff1a;
   border-radius: var(--radius-card);
@@ -150,17 +148,12 @@
   text-transform: uppercase;
 }
 
-.ab-studio-text {
-  max-width: 680px;
-  margin-top: var(--space-32);
-}
-
-.ab-links {
-  margin-top: var(--space-24);
-}
-
-@media screen and (max-width: 479px) {
-  .ab-photo {
+/* Phones: too narrow to wrap text, so each photo is a full-width break between paragraphs. */
+@media screen and (max-width: 767px) {
+  .ab-letter .ab-photo {
+    float: none;
+    width: auto;
+    margin: var(--space-32) 0;
     aspect-ratio: 4 / 3;
   }
 }
