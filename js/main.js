@@ -385,7 +385,8 @@
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target.closest('a[href^="#"]');
-      if (!link || link.getAttribute('role') === 'tab') return;
+      // The skip link keeps the browser's own jump, which also moves keyboard focus into <main>.
+      if (!link || link.getAttribute('role') === 'tab' || link.hasAttribute('data-skip-link')) return;
       const id = decodeURIComponent(link.getAttribute('href').slice(1));
       const target = id ? document.getElementById(id) : null;
       if (!target) return;

@@ -19,6 +19,11 @@ body {
   background-color: var(--navy);
 }
 
+/* <main> takes focus from the skip link (tabindex="-1") but isn't a control, so it shows no ring. */
+main:focus {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Nav links glide to their section instead of jumping. This is the fallback without JS;
      main.js replaces it with a slower, eased glide. */

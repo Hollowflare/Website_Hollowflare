@@ -36,6 +36,32 @@
   outline-offset: 4px;
 }
 
+/* ---------- Skip link ---------- */
+
+/* "Skip to content": the first thing Tab reaches. Hidden above the screen until it has
+   keyboard focus, then it drops in over the nav. Mouse users never see it. */
+.skip-link {
+  position: fixed;
+  top: var(--space-16);
+  left: var(--space-16);
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: var(--gold-clickable);
+  color: var(--navy);
+  font-family: Sora, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-24)));
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
 /* ---------- Navigation ---------- */
 
 .nav-cta:focus-visible {

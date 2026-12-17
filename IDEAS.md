@@ -21,4 +21,4 @@ Status: `[ ]` not started · `[~]` in progress
 
 ## Code
 
-- [ ] **Architecture next steps.** The "Recommended next steps" list at the end of ARCHITECTURE.md: skip link and accessibility audit, `@layer` cascade layers, a Content Security Policy, data-attribute JS hooks, sitemap/robots/canonical tags, linting, visual regression tests and CI. Remove each from that list as it's done.
+- [ ] **Search engine files at launch.** Once the domain is final, add `sitemap.xml`, `robots.txt` and canonical tags so Google lists the pages properly, then run Lighthouse in Edge on the live site. *Needs: the final domain.*

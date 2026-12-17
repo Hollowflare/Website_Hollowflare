@@ -151,11 +151,12 @@ A guide to how a website's code should be organised, and how the Hollowflare sit
 **Here.**
 - **Done:** semantic page structure, one H1 per page, headings in order, and alt text on every image.
 - **Done:** a `lang` attribute, visible keyboard focus outlines, accessible tabs (correct tab roles and arrow-key support), and no broken in-page links. All of this was checked on every page.
-- **Not done:** there is no "skip to content" link. That's the hidden link that lets keyboard users jump past the navigation.
-- **Not done:** no automated accessibility audit has been run.
-- **Not done:** the homepage Portfolio and Beliefs sections have no heading of their own. This is logged in IDEAS.md.
+- **Done:** a "Skip to content" link on every page with the nav. It is hidden until the Tab key reaches it, and it moves keyboard focus into `<main>`.
+- **Done:** a scripted audit of all five pages in headless Edge (image alt text, headings, link and button names, duplicate IDs, broken anchors, text contrast).
+- **By choice:** the homepage Portfolio and Beliefs sections have no heading of their own; the owner preferred the look without them.
+- **Not done:** the phrase strip under the homepage hero is slightly below the WCAG contrast minimum (about 4.1:1 against the 4.5:1 target), because it is meant to be faint. "Screenshot coming soon" on the Two Faced page is too, but it goes when the real screenshots arrive.
 
-**Recommendation.** Add a skip link. Run an automated audit (for example Lighthouse or axe) before launch.
+**Recommendation.** Before launch, also run Lighthouse in Edge (F12, then the Lighthouse tab) on the live site.
 
 ### 11. Shared templates for repeated HTML — Not yet
 
@@ -298,14 +299,9 @@ A guide to how a website's code should be organised, and how the Hollowflare sit
 
 ## Recommended next steps
 
-In order of value for effort:
+Agreed with the owner:
 
-1. **Commit the current work** in logical chunks with descriptive messages.
-2. **Add a skip link** and run an accessibility audit (Lighthouse is built into Chrome and Edge).
-3. **Add explicit `@layer` cascade layers**, with a before-and-after comparison.
-4. **Add a Content Security Policy** `<meta>` tag.
-5. **Switch the remaining JavaScript hooks** from classes to `data-*` attributes.
-6. **Add `sitemap.xml`, `robots.txt` and canonical tags** once the domain is final.
-7. **Install Node.js, then add Stylelint, an HTML validator and Prettier.**
-8. **Add visual regression tests and GitHub Actions** to run everything automatically.
-9. **Move to a static site generator** if the site grows beyond about 8 to 10 pages.
+1. **Commit the current work** regularly, with descriptive messages.
+2. **Add `sitemap.xml`, `robots.txt` and canonical tags** at launch, once the domain is final.
+
+The other "Not yet" practices above (`@layer`, a Content Security Policy, moving the last JavaScript hooks to `data-*`, linting, visual regression tests and CI) were weighed and set aside: for a five-page site they add setup without any change a visitor would notice. Move to a static site generator only if the site grows beyond about 8 to 10 pages.
