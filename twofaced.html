@@ -49,7 +49,7 @@
 
   <main id="main" tabindex="-1">
     <!-- PLACEHOLDERS on this page, to swap for the real thing:
-         - Phone screens: each .phone-screen is a stand-in. Replace its contents with
+         - Hero phone screen: the .phone-screen is a stand-in. Replace its contents with
            <img src="images/twofaced-<mode>.png" alt="..." class="screen-shot"> once screenshots exist.
          - Store badges: each .store-badge span becomes <a href="..."> linking to the App Store or Google Play,
            and the "Coming soon" notes under them are removed. -->
@@ -59,12 +59,13 @@
         <div class="tf-hero-text">
           <p class="eyebrow">A Hollowflare game</p>
           <h1 class="page-title">Two Faced: Imposter Games</h1>
-          <p class="page-lead tf-lead">Four social deduction party games in one app, for friends who love bluffing, lying and catching each other out. Pick a game and start playing in seconds.</p>
+          <p class="page-lead tf-lead">Four social deduction party games in one app, for friends who love bluffing, lying and catching each other out.</p>
           <div class="store-row">
             <span class="store-badge" aria-disabled="true"><img src="images/badge-app-store.svg" alt="Download on the App Store" class="store-badge-img" width="144" height="48"></span>
             <span class="store-badge" aria-disabled="true"><img src="images/badge-google-play.png" alt="Get it on Google Play" class="store-badge-img store-badge-google" width="185" height="71"></span>
           </div>
           <p class="store-note">Coming soon</p>
+          <p class="tf-hero-privacy"><a href="twofaced-privacy.html" class="text-link">Privacy Policy</a></p>
         </div>
         <div class="tf-hero-phone" data-tilt>
           <div class="phone">
@@ -94,16 +95,25 @@
           <div class="tab-content">
             <div id="mode-imposter" class="tab-pane is-active tf-mode-imposter" role="tabpanel" aria-labelledby="mode-imposter-tab">
               <div class="mode">
-                <div class="mode-phone" data-tilt>
-                  <div class="phone">
-                    <div class="phone-screen">
-                      <p class="screen-name">Imposter</p>
-                      <p class="screen-note">Screenshot coming soon</p>
-                    </div>
-                  </div>
-                </div>
+                <button type="button" class="role-card" aria-label="Flip to see your role in Imposter" data-role-card="imposter">
+                  <span class="role-card-inner">
+                    <span class="role-card-face role-card-front">
+                      <img src="images/two-faced-card.svg" alt="" class="role-card-mark">
+                      <span class="role-card-cta">Tap to see your role</span>
+                    </span>
+                    <span class="role-card-face role-card-back">
+                      <span class="role-card-game">Imposter</span>
+                      <span class="role-card-role">You’re the Imposter</span>
+                      <span class="role-card-note">Everyone else knows the word. Blend in.</span>
+                      <span class="role-card-hint">Tap to hide</span>
+                    </span>
+                  </span>
+                </button>
                 <div class="mode-text">
-                  <h3 class="mode-title">Imposter</h3>
+                  <div class="mode-head">
+                    <h3 class="mode-title">Imposter</h3>
+                    <span class="mode-players">3+ players</span>
+                  </div>
                   <p class="mode-line">One of you doesn't know the word.</p>
                   <p class="body">Everyone gets the same secret word except the Imposter, who sees nothing. Take turns giving a clue, then vote out whoever seems unsure. If they’re caught, the Imposter still gets one guess at the word to steal the win.</p>
                 </div>
@@ -112,16 +122,25 @@
 
             <div id="mode-mafia" class="tab-pane tf-mode-mafia" role="tabpanel" aria-labelledby="mode-mafia-tab">
               <div class="mode">
-                <div class="mode-phone" data-tilt>
-                  <div class="phone">
-                    <div class="phone-screen">
-                      <p class="screen-name">Mafia</p>
-                      <p class="screen-note">Screenshot coming soon</p>
-                    </div>
-                  </div>
-                </div>
+                <button type="button" class="role-card" aria-label="Flip to see your role in Mafia" data-role-card="mafia">
+                  <span class="role-card-inner">
+                    <span class="role-card-face role-card-front">
+                      <img src="images/two-faced-card.svg" alt="" class="role-card-mark">
+                      <span class="role-card-cta">Tap to see your role</span>
+                    </span>
+                    <span class="role-card-face role-card-back">
+                      <span class="role-card-game">Mafia</span>
+                      <span class="role-card-role">You’re Mafia</span>
+                      <span class="role-card-note">Strike at night. Lie by day.</span>
+                      <span class="role-card-hint">Tap to hide</span>
+                    </span>
+                  </span>
+                </button>
                 <div class="mode-text">
-                  <h3 class="mode-title">Mafia</h3>
+                  <div class="mode-head">
+                    <h3 class="mode-title">Mafia</h3>
+                    <span class="mode-players">4+ players</span>
+                  </div>
                   <p class="mode-line">The town sleeps. The Mafia doesn't.</p>
                   <p class="body">Players are secretly split into Mafia and Townsfolk, with a Detective or Doctor hidden among the town. The Mafia strike at night, and everyone debates and votes by day. The town wins by finding every Mafia member before they take over.</p>
                 </div>
@@ -130,16 +149,25 @@
 
             <div id="mode-spy" class="tab-pane tf-mode-spy" role="tabpanel" aria-labelledby="mode-spy-tab">
               <div class="mode">
-                <div class="mode-phone" data-tilt>
-                  <div class="phone">
-                    <div class="phone-screen">
-                      <p class="screen-name">Spy</p>
-                      <p class="screen-note">Screenshot coming soon</p>
-                    </div>
-                  </div>
-                </div>
+                <button type="button" class="role-card" aria-label="Flip to see your role in Spy" data-role-card="spy">
+                  <span class="role-card-inner">
+                    <span class="role-card-face role-card-front">
+                      <img src="images/two-faced-card.svg" alt="" class="role-card-mark">
+                      <span class="role-card-cta">Tap to see your role</span>
+                    </span>
+                    <span class="role-card-face role-card-back">
+                      <span class="role-card-game">Spy</span>
+                      <span class="role-card-role">You’re the Spy</span>
+                      <span class="role-card-note">Work out the location before they work out you.</span>
+                      <span class="role-card-hint">Tap to hide</span>
+                    </span>
+                  </span>
+                </button>
                 <div class="mode-text">
-                  <h3 class="mode-title">Spy</h3>
+                  <div class="mode-head">
+                    <h3 class="mode-title">Spy</h3>
+                    <span class="mode-players">3–7 players</span>
+                  </div>
                   <p class="mode-line">Everyone knows where you are. Except one.</p>
                   <p class="body">Everyone knows the secret location except the Spy. Ask and answer questions to prove you belong, without giving the location away. The Spy wins by staying hidden or guessing where you are.</p>
                 </div>
@@ -148,16 +176,25 @@
 
             <div id="mode-bomber" class="tab-pane tf-mode-bomber" role="tabpanel" aria-labelledby="mode-bomber-tab">
               <div class="mode">
-                <div class="mode-phone" data-tilt>
-                  <div class="phone">
-                    <div class="phone-screen">
-                      <p class="screen-name">Bomber</p>
-                      <p class="screen-note">Screenshot coming soon</p>
-                    </div>
-                  </div>
-                </div>
+                <button type="button" class="role-card" aria-label="Flip to see your role in Bomber" data-role-card="bomber">
+                  <span class="role-card-inner">
+                    <span class="role-card-face role-card-front">
+                      <img src="images/two-faced-card.svg" alt="" class="role-card-mark">
+                      <span class="role-card-cta">Tap to see your role</span>
+                    </span>
+                    <span class="role-card-face role-card-back">
+                      <span class="role-card-game">Bomber</span>
+                      <span class="role-card-role">The word is “Beach”</span>
+                      <span class="role-card-note">Say something about it. Fast. The timer is hidden.</span>
+                      <span class="role-card-hint">Tap to hide</span>
+                    </span>
+                  </span>
+                </button>
                 <div class="mode-text">
-                  <h3 class="mode-title">Bomber</h3>
+                  <div class="mode-head">
+                    <h3 class="mode-title">Bomber</h3>
+                    <span class="mode-players">2+ players</span>
+                  </div>
                   <p class="mode-line">Don't be holding it when it goes off.</p>
                   <p class="body">Everyone sees the same word, and a hidden timer starts counting down. Take turns saying something related to it. Whoever’s turn it is when the timer runs out loses.</p>
                 </div>
@@ -194,8 +231,7 @@
 
     <section id="faq" class="section">
       <div class="container narrow">
-        <p class="eyebrow">FAQ</p>
-        <h2 class="h2">Questions</h2>
+        <h2 class="h2">FAQs</h2>
         <div class="faq">
           <details class="faq-item">
             <summary>Do I need an account?</summary>
@@ -214,11 +250,8 @@
             <summary>What happens to my data?</summary>
             <p>Our <a href="twofaced-privacy.html" class="inline-link">privacy policy</a> explains what information is processed and your rights.</p>
           </details>
-          <details class="faq-item">
-            <summary>I found a bug or have an idea. Who do I tell?</summary>
-            <p>Email us at <a href="mailto:rushabh@hollowflare.com" class="inline-link">rushabh@hollowflare.com</a>. We read everything.</p>
-          </details>
         </div>
+        <p class="faq-more">Still got a question? <a href="mailto:rushabh@hollowflare.com" class="inline-link">Email us</a>. We read everything.</p>
       </div>
     </section>
 

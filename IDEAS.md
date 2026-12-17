@@ -2,10 +2,6 @@
 
 A running list of ideas for the Hollowflare site. New suggestions go here; once one is built it is removed (the code is the record).
 
-Status: `[ ]` not started · `[~]` in progress
-
----
-
 ## New homepage sections (making it longer)
 
 - [ ] **Stats or player reviews.** Only with real numbers or real quotes.

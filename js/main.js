@@ -53,6 +53,106 @@
     if (first) select(first);
   }
 
+  // Role cards: tap to flip and be dealt a random role, the way the game does it.
+  // Roughly one flip in three deals the bad role, which turns the card red.
+  // Switching game tabs turns the cards back over.
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const ROLE_DEALS = {
+    imposter: () => (Math.random() < 1 / 3
+      ? { bad: true, role: 'You’re the Imposter', note: 'You don’t know the word. Blend in.' }
+      : { role: `The word is “${pick(['Chair', 'Mirror', 'Pillow', 'Toothbrush', 'Lamp', 'Towel'])}”`, note: 'One of you doesn’t know it. Find them.' }),
+    mafia: () => (Math.random() < 1 / 3
+      ? { bad: true, role: 'You’re Mafia', note: 'Strike at night. Lie by day.' }
+      : pick([
+        { role: 'You’re Townsfolk', note: 'Find the Mafia before they find you.' },
+        { role: 'You’re the Detective', note: 'Each night, check one player.' },
+        { role: 'You’re the Doctor', note: 'Each night, save one player.' },
+      ])),
+    spy: () => {
+      if (Math.random() < 1 / 3) return { bad: true, role: 'You’re the Spy', note: 'Work out the location before they work out you.' };
+      const [place, roles] = pick([
+        ['Lighthouse', ['Lighthouse Keeper', 'Sailor', 'Seagull']],
+        ['Bank Vault', ['Bank Manager', 'Security Guard', 'Robber']],
+        ['Barber Shop', ['Barber', 'Customer', 'Apprentice']],
+        ['Ice Cream Truck', ['Driver', 'Customer', 'Child']],
+      ]);
+      return { role: `The location is “${place}”`, note: `You’re the ${pick(roles)}. Don’t give it away.` };
+    },
+    bomber: () => (Math.random() < 1 / 3
+      ? { bad: true, role: 'BOOM', note: 'It went off on your turn. You lose.' }
+      : { role: `The category is “${pick(['Animals', 'Sports', 'Dinosaurs', 'Superheroes', 'Fruits', 'Video Games'])}”`, note: 'Say something that fits, then pass it on. Fast.' }),
+  };
+
+  function initRoleCards() {
+    const cards = Array.from(document.querySelectorAll('[data-role-card]'));
+    if (!cards.length) return;
+
+    function flipDown(card) {
+      card.classList.remove('is-flipped');
+      card.setAttribute('aria-pressed', 'false');
+    }
+
+    cards.forEach((card) => {
+      const deal = ROLE_DEALS[card.dataset.roleCard];
+      card.setAttribute('aria-pressed', 'false');
+      card.addEventListener('click', () => {
+        if (card.classList.contains('is-flipped')) {
+          flipDown(card);
+          return;
+        }
+        if (deal) {
+          const { bad = false, role, note } = deal();
+          card.classList.toggle('is-bad', bad);
+          card.querySelector('.role-card-role').textContent = role;
+          card.querySelector('.role-card-note').textContent = note;
+        }
+        card.classList.add('is-flipped');
+        card.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    document.querySelectorAll('[role="tab"]').forEach((tab) => {
+      tab.addEventListener('click', () => cards.forEach(flipDown));
+    });
+  }
+
+  // FAQ: questions open and close with a smooth height animation instead of snapping.
+  // Without JS (or with reduced motion) the browser's own open and close still work.
+  function initAccordions() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    document.querySelectorAll('details.faq-item').forEach((item) => {
+      const summary = item.querySelector('summary');
+      let animation = null;
+      let expanded = item.open;
+
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        expanded = !expanded;
+        const start = item.offsetHeight;
+        if (animation) animation.cancel();
+
+        item.classList.toggle('is-closing', !expanded);
+        if (expanded) item.open = true;
+        const end = expanded
+          ? item.scrollHeight + (item.offsetHeight - item.clientHeight)
+          : summary.offsetHeight + (item.offsetHeight - item.clientHeight);
+
+        item.style.overflow = 'hidden';
+        animation = item.animate(
+          { height: [`${start}px`, `${end}px`] },
+          { duration: 380, easing: 'cubic-bezier(.2, .7, .2, 1)' },
+        );
+        animation.onfinish = () => {
+          animation = null;
+          if (!expanded) item.open = false;
+          item.classList.remove('is-closing');
+          item.style.overflow = '';
+        };
+      });
+    });
+  }
+
   // Phone tilt: [data-tilt] elements lean slightly in 3D as they pass through the viewport.
   function initTilt() {
     const els = Array.from(document.querySelectorAll('[data-tilt]'));
@@ -567,6 +667,8 @@
 
   document.querySelectorAll('[data-tabs]').forEach(initTabs);
   initTilt();
+  initRoleCards();
+  initAccordions();
   initClock();
   initLightUp();
   initScrollReveal();
