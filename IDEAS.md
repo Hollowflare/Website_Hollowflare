@@ -12,7 +12,8 @@ Status: `[ ]` not started · `[~]` in progress
 
 ## Two Faced
 
-- [ ] **Swap in the real thing on the game page.** Replace the placeholder phone screens with real app screenshots, and turn the official App Store and Google Play badges into links and remove the "Coming soon" notes under them; also update the "Where can I download it?" FAQ answer (comments in twofaced.html mark the spots). *Needs: screenshots and store links.*
+- [ ] **Send Claude the App Store and Google Play links.** Once Two Faced is live, send both store page URLs. Claude will then make the official badges (in the hero and the "Ready to find the imposter?" section) into links, remove the "Coming soon" notes under them, and update the "Where can I download it?" FAQ answer (comments in twofaced.html mark the spots). *Needs: both store links.*
+- [ ] **Real screenshots on the game page.** Replace the placeholder phone screens with real app screenshots. *Needs: screenshots.*
 
 ## Look and copy
 
