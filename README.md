@@ -14,14 +14,14 @@ Open `index.html` in a browser.
 index.html            Home page: hero, portfolio, beliefs, about, contact
 twofaced.html         Game page for Two Faced: Imposter Games (phone screens are placeholders; store badges link up once the app is live)
 about.html            About us: live Sydney clock, the About me letter (three photo placeholders)
-privacy.html          Privacy policy for Two Faced: Imposter Games
+twofaced-privacy.html Privacy policy for Two Faced: Imposter Games
 404.html              "Lost in the dark" page for missing links
 
 css/tokens.css        Design tokens: colours, surfaces, shadows, fonts, spacing, radii, easing
 css/base.css          Element defaults (no classes)
 css/layout.css        Page shell and starfield, containers, sections and dividers, grid, scroll reveal
 css/components.css    Shared pieces: nav, buttons, type, links, cards, tabs, contact, footer
-css/pages/*.css       One file per page (home, twofaced, about, privacy, 404) for styles used only there
+css/pages/*.css       One file per page (home, twofaced, twofaced-privacy, about, 404) for styles used only there
 
 js/main.js            All behaviour: one init function per feature, shared by every page
 fonts/                Sora and Open Sans (latin, variable woff2), hosted with the site
