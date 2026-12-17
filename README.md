@@ -12,7 +12,7 @@ Open `index.html` in a browser.
 
 ```
 index.html            Home page: hero, portfolio, beliefs, about, contact
-twofaced.html         Game page for Two Faced: Imposter Games (phone screens and store buttons are placeholders)
+twofaced.html         Game page for Two Faced: Imposter Games (phone screens are placeholders; store badges link up once the app is live)
 about.html            About us: live Sydney clock, the About me letter (three photo placeholders)
 privacy.html          Privacy policy for Two Faced: Imposter Games
 404.html              "Lost in the dark" page for missing links
@@ -25,7 +25,7 @@ css/pages/*.css       One file per page (home, twofaced, about, privacy, 404) fo
 
 js/main.js            All behaviour: one init function per feature, shared by every page
 fonts/                Sora and Open Sans (latin, variable woff2), hosted with the site
-images/               Logo, mark, game artwork, stars, favicon, share image
+images/               Logo, mark, game artwork, stars, favicon, share image, official store badges
 
 ARCHITECTURE.md       Code architecture: leading practices, what this site does and does not do yet, next steps
 FORMATTING.md         Formatting guide: spacing, type, colour and component rules, plus a pre-launch checklist

@@ -49,7 +49,8 @@
     <!-- PLACEHOLDERS on this page, to swap for the real thing:
          - Phone screens: each .phone-screen is a stand-in. Replace its contents with
            <img src="images/twofaced-<mode>.png" alt="..." class="screen-shot"> once screenshots exist.
-         - Store buttons: the .store-btn spans become <a href="..."> links to the App Store and Google Play. -->
+         - Store badges: each .store-badge span becomes <a href="..."> linking to the App Store or Google Play,
+           and the "Coming soon" notes under them are removed. -->
 
     <section id="top" class="tf-hero">
       <div class="container tf-hero-inner">
@@ -58,15 +59,10 @@
           <h1 class="page-title">Two Faced: Imposter Games</h1>
           <p class="page-lead tf-lead">Four social deduction party games in one app, for friends who love bluffing, lying and catching each other out. Pick a game and start playing in seconds.</p>
           <div class="store-row">
-            <span class="store-btn" aria-disabled="true"><span class="store-small">Coming soon on the</span><span class="store-big">App Store</span></span>
-            <span class="store-btn" aria-disabled="true"><span class="store-small">Coming soon on</span><span class="store-big">Google Play</span></span>
+            <span class="store-badge" aria-disabled="true"><img src="images/badge-app-store.svg" alt="Download on the App Store" class="store-badge-img" width="144" height="48"></span>
+            <span class="store-badge" aria-disabled="true"><img src="images/badge-google-play.png" alt="Get it on Google Play" class="store-badge-img store-badge-google" width="185" height="71"></span>
           </div>
-          <ul class="tf-points">
-            <li>4 games in 1</li>
-            <li>No accounts</li>
-            <li>No sign up</li>
-            <li>No setup</li>
-          </ul>
+          <p class="store-note">Coming soon</p>
         </div>
         <div class="tf-hero-phone" data-tilt>
           <div class="phone">
@@ -85,7 +81,7 @@
         <p class="eyebrow">The games</p>
         <h2 class="h2">Four ways to catch a liar</h2>
 
-        <div class="tabs tf-tabs" data-tabs>
+        <div class="tabs tf-tabs tf-mode-imposter" data-tabs>
           <div class="tab-menu" role="tablist" aria-label="Games in Two Faced">
             <a href="#mode-imposter" id="mode-imposter-tab" class="tab-link is-active" role="tab" aria-selected="true" aria-controls="mode-imposter">Imposter</a>
             <a href="#mode-mafia" id="mode-mafia-tab" class="tab-link" role="tab" aria-selected="false" aria-controls="mode-mafia" tabindex="-1">Mafia</a>
@@ -94,7 +90,7 @@
           </div>
 
           <div class="tab-content">
-            <div id="mode-imposter" class="tab-pane is-active" role="tabpanel" aria-labelledby="mode-imposter-tab" style="--accent: #ffc857">
+            <div id="mode-imposter" class="tab-pane is-active tf-mode-imposter" role="tabpanel" aria-labelledby="mode-imposter-tab">
               <div class="mode">
                 <div class="mode-phone" data-tilt>
                   <div class="phone">
@@ -112,7 +108,7 @@
               </div>
             </div>
 
-            <div id="mode-mafia" class="tab-pane" role="tabpanel" aria-labelledby="mode-mafia-tab" style="--accent: #ff5a5f">
+            <div id="mode-mafia" class="tab-pane tf-mode-mafia" role="tabpanel" aria-labelledby="mode-mafia-tab">
               <div class="mode">
                 <div class="mode-phone" data-tilt>
                   <div class="phone">
@@ -130,7 +126,7 @@
               </div>
             </div>
 
-            <div id="mode-spy" class="tab-pane" role="tabpanel" aria-labelledby="mode-spy-tab" style="--accent: #7cc4ff">
+            <div id="mode-spy" class="tab-pane tf-mode-spy" role="tabpanel" aria-labelledby="mode-spy-tab">
               <div class="mode">
                 <div class="mode-phone" data-tilt>
                   <div class="phone">
@@ -148,7 +144,7 @@
               </div>
             </div>
 
-            <div id="mode-bomber" class="tab-pane" role="tabpanel" aria-labelledby="mode-bomber-tab" style="--accent: #ff7a1a">
+            <div id="mode-bomber" class="tab-pane tf-mode-bomber" role="tabpanel" aria-labelledby="mode-bomber-tab">
               <div class="mode">
                 <div class="mode-phone" data-tilt>
                   <div class="phone">
@@ -228,9 +224,10 @@
       <div class="container narrow center">
         <h2 class="h2">Ready to find the imposter?</h2>
         <div class="store-row store-row-center">
-          <span class="store-btn" aria-disabled="true"><span class="store-small">Coming soon on the</span><span class="store-big">App Store</span></span>
-          <span class="store-btn" aria-disabled="true"><span class="store-small">Coming soon on</span><span class="store-big">Google Play</span></span>
+          <span class="store-badge" aria-disabled="true"><img src="images/badge-app-store.svg" alt="Download on the App Store" class="store-badge-img" width="144" height="48"></span>
+          <span class="store-badge" aria-disabled="true"><img src="images/badge-google-play.png" alt="Get it on Google Play" class="store-badge-img store-badge-google" width="185" height="71"></span>
         </div>
+        <p class="store-note">Coming soon</p>
       </div>
     </section>
   </main>

@@ -25,31 +25,6 @@
   max-width: 520px;
 }
 
-.tf-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: var(--space-24) 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--grey);
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.tf-points li::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--gold-clickable);
-  box-shadow: 0 0 8px var(--gold-clickable);
-  vertical-align: middle;
-}
-
 .tf-hero-phone,
 .mode-phone {
   flex: none;
@@ -72,8 +47,7 @@
     margin-right: auto;
   }
 
-  .tf-hero .store-row,
-  .tf-points {
+  .tf-hero .store-row {
     justify-content: center;
   }
 }
@@ -85,60 +59,53 @@
   }
 }
 
-/* ---------- Store buttons (placeholders until the store links are live) ---------- */
+/* ---------- Store badges ---------- */
 
+/* Apple's and Google's official badges, unaltered (images/badge-*). Until the app is live
+   they're plain images with a "Coming soon" note; then each becomes a link to its store. */
 .store-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 12px; /* Apple asks for clear space of at least a quarter of the badge's height */
 }
 
 .store-row-center {
   justify-content: center;
 }
 
-.store-btn {
+.store-badge {
   display: inline-flex;
-  flex-direction: column;
-  min-width: 168px;
-  padding: 10px 20px;
-  border: 1px solid #f4efe633;
-  border-radius: 14px;
-  background-color: var(--surface-glass);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  line-height: 1.2;
-  text-align: left;
-  text-decoration: none;
-  transition: border-color .2s, transform .2s;
+  transition: transform .2s var(--ease-out);
 }
 
-/* Real store links get the hover; the placeholders stay still. */
-a.store-btn:hover {
-  border-color: var(--gold-clickable);
+.store-badge-img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+/* Google's image has transparent padding of 41px around a 168px-tall badge (in a 250px
+   image). Scaling it up and pulling the padding back in makes both badges look 48px tall. */
+.store-badge-google {
+  height: calc(48px * 250 / 168);
+  margin: calc(48px * -41 / 168);
+}
+
+/* Real store links get a small lift on hover; the placeholders stay still. */
+a.store-badge:hover {
   transform: translateY(-2px);
 }
 
-.store-btn[aria-disabled="true"] {
-  cursor: default;
+.store-note {
+  margin: var(--space-8) 0 0;
+  color: var(--grey-muted);
+  font-size: 13px;
 }
 
-.store-small {
-  color: var(--grey);
-  font-size: 11px;
-}
-
-.store-big {
-  color: var(--cream);
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 600;
-}
-
-@media screen and (max-width: 479px) {
-  .store-btn {
-    min-width: 0;
-    flex: 1;
+@media (prefers-reduced-motion: reduce) {
+  .store-badge {
+    transition: none;
   }
 }
 
@@ -182,7 +149,7 @@ a.store-btn:hover {
   border-radius: 34px;
   background:
     radial-gradient(70% 45% at 50% 38%, color-mix(in srgb, var(--accent, var(--gold-clickable)) 28%, transparent), transparent 70%),
-    #070b1f;
+    var(--mode, #070b1f);
   text-align: center;
 }
 
@@ -237,8 +204,30 @@ a.store-btn:hover {
 
 /* ---------- Game modes ---------- */
 
+/* Each game's colour, matching the app. --mode is the game's own colour, used for surfaces:
+   its phone screen and its selected tab. The colours are dark, so text and thin lines use
+   --accent, a lighter tint of the same hue that stays readable on the navy background. */
+.tf-mode-imposter {
+  --mode: #2e2766; /* midnight indigo */
+  --accent: #aba3f5;
+}
+
+.tf-mode-mafia {
+  --mode: #5a1628; /* oxblood wine */
+  --accent: #ec7f95;
+}
+
+.tf-mode-spy {
+  --mode: #0e5c5e; /* deep teal */
+  --accent: #5fd3d0;
+}
+
+.tf-mode-bomber {
+  --mode: #173f33; /* bottle green */
+  --accent: #74d1a4;
+}
+
 .tf-tabs {
-  --accent: var(--gold-clickable);
   margin-top: var(--space-32);
   margin-bottom: 0;
 }
@@ -253,7 +242,8 @@ a.store-btn:hover {
 
 .tf-tabs .tab-link.is-active {
   border-color: var(--accent);
-  background-color: var(--accent);
+  background-color: var(--mode);
+  color: var(--cream);
   box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 

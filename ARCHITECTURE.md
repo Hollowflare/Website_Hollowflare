@@ -49,7 +49,7 @@ A guide to how a website's code should be organised, and how the Hollowflare sit
 
 **Why.** Each kind of change has one obvious place to go, and one change doesn't accidentally break another.
 
-**Here.** All styling is in `css/` and all behaviour is in `js/main.js`. The 404 page's script was moved out of the page and into `main.js`. The one remaining inline style is the per-game accent colour on the Two Faced page (`style="--accent: …"`). That is acceptable, because it is data about the content rather than styling.
+**Here.** All styling is in `css/` and all behaviour is in `js/main.js`. The 404 page's script was moved out of the page and into `main.js`. The per-game colours on the Two Faced page now live in `css/pages/twofaced.css` as classes (`tf-mode-imposter` and so on) rather than inline styles. The one remaining inline style is the gold accent on the hero phone mockup.
 
 ### 6. Shared code vs page-specific code — Done
 

@@ -24,9 +24,12 @@
         l.tabIndex = on ? 0 : -1;
         document.getElementById(l.getAttribute('aria-controls')).classList.toggle('is-active', on);
       });
-      // A pane can carry its own accent colour; the tab bar picks it up.
-      const accent = document.getElementById(link.getAttribute('aria-controls')).style.getPropertyValue('--accent');
-      if (accent) tabs.style.setProperty('--accent', accent);
+      // A pane can carry its own colours (--mode, --accent); the tab bar picks them up.
+      const pane = getComputedStyle(document.getElementById(link.getAttribute('aria-controls')));
+      ['--mode', '--accent'].forEach((prop) => {
+        const value = pane.getPropertyValue(prop).trim();
+        if (value) tabs.style.setProperty(prop, value);
+      });
     }
 
     links.forEach((link, i) => {
@@ -44,6 +47,10 @@
         next.focus();
       });
     });
+
+    // Start with the tab bar in the colours of whichever pane is open first.
+    const first = links.find((l) => l.classList.contains('is-active'));
+    if (first) select(first);
   }
 
   // Phone tilt: [data-tilt] elements lean slightly in 3D as they pass through the viewport.
