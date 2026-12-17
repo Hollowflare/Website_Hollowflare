@@ -1,0 +1,6 @@
+*.md
+.editorconfig
+.gitattributes
+.gitignore
+wrangler.jsonc
+.assetsignore
